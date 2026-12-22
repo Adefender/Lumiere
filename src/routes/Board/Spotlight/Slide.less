@@ -106,6 +106,26 @@
             }
         }
 
+        .details {
+            flex: none;
+            display: flex;
+            align-items: center;
+            height: 4rem;
+            padding: 0 2rem;
+            border-radius: 4rem;
+            color: var(--primary-foreground-color);
+            background-color: @media-surface;
+            backdrop-filter: blur(5px);
+            font-size: 1.1rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background-color 0.15s @ease;
+
+            &:hover, &:focus {
+                background-color: @media-surface-strong;
+            }
+        }
+
         .toggle, .round {
             flex: none;
             width: 4rem;
@@ -207,6 +227,12 @@
 }
 
 @media @phone {
+    .slide .actions .details {
+        height: 3.5rem;
+        padding: 0 1.5rem;
+        font-size: 1rem;
+    }
+
     .slide .actions .watch {
         height: 3.5rem;
         padding: 0 1.75rem 0 1.5rem;
@@ -233,6 +259,12 @@
             .watch {
                 height: 3.5rem;
                 padding: 0 1.75rem 0 1.5rem;
+                font-size: 1rem;
+            }
+
+            .details {
+                height: 3.5rem;
+                padding: 0 1.5rem;
                 font-size: 1rem;
             }
 

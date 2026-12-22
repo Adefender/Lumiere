@@ -5,8 +5,8 @@ import { createThemeManager, Platform } from '@stremio/themes';
 const themes = createThemeManager(Platform.DESKTOP);
 type ThemeOption = ReturnType<typeof themes.list>[number] & { seasonal?: boolean };
 export const listThemes: (selectedId?: string, date?: Date) => ThemeOption[] = themes.list;
-const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-const defaultIcon = favicon?.href;
+// Seasonal themes keep our own logo and icon instead of their Stremio ones.
+const symbol: string = require('/assets/images/stremio_symbol.png');
 
 export const getActiveSeasonalTheme = (date: Date) =>
     listThemes(themes.default, date).find(({ seasonal }) => seasonal);
@@ -26,9 +26,8 @@ export const applyTheme = (id?: string, date?: Date) => {
     root.toggleAttribute('data-seasonal', !!theme?.seasonal);
 
     const artwork = (name: string): string => require(`theme-assets/${activeId}/${name}.svg`);
-    const logo = theme?.seasonal ? require(`theme-assets/${activeId}/logo.png`) : null;
-    if (logo) {
-        root.style.setProperty('--stremio-symbol', `url("${logo}")`);
+    if (theme?.seasonal) {
+        root.style.setProperty('--stremio-symbol', `url("${symbol}")`);
         root.style.setProperty('--theme-lights', `url("${artwork('lights')}")`);
         root.style.setProperty('--theme-texture', `url("${artwork('texture')}")`);
         root.style.setProperty('--theme-scene', `url("${artwork('scene')}")`);
@@ -37,11 +36,6 @@ export const applyTheme = (id?: string, date?: Date) => {
         root.style.removeProperty('--theme-lights');
         root.style.removeProperty('--theme-texture');
         root.style.removeProperty('--theme-scene');
-    }
-
-    if (favicon && defaultIcon) {
-        favicon.type = logo ? 'image/png' : 'image/x-icon';
-        favicon.href = logo ?? defaultIcon;
     }
 };
 

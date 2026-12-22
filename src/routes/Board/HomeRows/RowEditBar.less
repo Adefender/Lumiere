@@ -1,0 +1,114 @@
+// Copyright (C) 2017-2026 Smart code 203358507
+
+.row-edit-bar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 1rem 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--border-radius);
+    border: 1px dashed var(--overlay-color);
+    background-color: var(--overlay-color);
+    overflow: visible;
+
+    &.hidden {
+        opacity: 0.6;
+    }
+
+    .icon-button {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        color: var(--foreground-color-primary);
+
+        &:hover, &:focus {
+            background-color: var(--surface-background-color);
+        }
+
+        &:global(.disabled) {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .icon {
+            width: 1.4rem;
+            height: 1.4rem;
+            color: var(--foreground-color-primary);
+        }
+    }
+
+    .calendar {
+        .icon {
+            opacity: 0.45;
+        }
+
+        &.on {
+            background-color: var(--primary-accent-color, var(--accent-background-color));
+
+            .icon {
+                opacity: 1;
+                color: var(--primary-background-color, #000);
+            }
+        }
+    }
+
+    .drag-handle {
+        cursor: grab;
+        touch-action: none;
+    }
+
+    .move-buttons {
+        display: flex;
+        overflow: visible;
+    }
+
+    .title-input {
+        flex: 1 1 14rem;
+        min-width: 10rem;
+        height: 2.75rem;
+        padding: 0 1rem;
+        border-radius: 2.75rem;
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--foreground-color-primary);
+        background-color: var(--surface-background-color);
+
+        &::placeholder {
+            color: var(--foreground-color-primary);
+            opacity: 0.6;
+        }
+    }
+
+    .title {
+        flex: 1 1 14rem;
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--foreground-color-primary);
+    }
+
+    .hidden-label {
+        flex: none;
+        padding: 0 0.75rem;
+        font-weight: 500;
+        color: var(--foreground-color-primary);
+        opacity: 0.8;
+    }
+
+    .layout-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        overflow: visible;
+
+        .menu {
+            min-width: 10rem;
+            background-color: var(--surface-background-color);
+        }
+    }
+}

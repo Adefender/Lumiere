@@ -1,7 +1,7 @@
 {
-    "name": "Stremio Web",
-    "short_name": "Stremio",
-    "description": "Freedom To Stream",
+    "name": "Lumière",
+    "short_name": "Lumière",
+    "description": "BetterStremio for the web and PC",
     "background_color": "#0c0b11",
     "theme_color": "#2a2843",
     "orientation": "any",
@@ -63,22 +63,6 @@
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "monochrome"
-        }
-    ],
-    "screenshots": [
-        {
-            "src": "screenshots/board_wide.webp",
-            "sizes": "1440x900",
-            "type": "image/webp",
-            "form_factor": "wide",
-            "label": "Homescreen of Stremio"
-        },
-        {
-            "src": "screenshots/board_narrow.webp",
-            "sizes": "414x896",
-            "type": "image/webp",
-            "form_factor": "narrow",
-            "label": "Homescreen of Stremio"
         }
     ]
 }

@@ -27,7 +27,7 @@ const LogoPill = memo(({ backButton }: Props) => {
     }
 
     return (
-        <Button className={styles['brand']} href={'#/'} aria-label={'Stremio'} tabIndex={-1}>
+        <Button className={styles['brand']} href={'#/'} aria-label={'Lumière'} tabIndex={-1}>
             <img className={styles['symbol']} src={SYMBOL_SRC} alt={' '} />
         </Button>
     );

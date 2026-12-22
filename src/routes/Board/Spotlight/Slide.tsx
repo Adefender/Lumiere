@@ -6,13 +6,14 @@ import classNames from 'classnames';
 import Icon from '@stremio/stremio-icons/react';
 import Button from 'stremio/components/Button';
 import Logo from 'stremio/components/Logo';
-import ToggleButton from 'stremio/components/ToggleButton';
 import { Facts } from 'stremio/components/MetaPreview';
 import { Tooltip } from 'stremio/common/Tooltips';
 import getMetaDetailsHref from 'stremio/common/getMetaDetailsHref';
 import getReleaseYear from 'stremio/common/getReleaseYear';
 import useMetaLinks from 'stremio/common/useMetaLinks';
 import CONSTANTS from 'stremio/common/CONSTANTS';
+import { logoOf } from '../homeLayout/artwork';
+import STRINGS from '../homeLayout/strings';
 import styles from './Slide.less';
 
 type Props = {
@@ -20,17 +21,15 @@ type Props = {
     item: MetaItemPreviewCatalogsWithExtra,
     active: boolean,
     direction: 'next' | 'prev',
-    onToggleLibrary: (item: MetaItemPreviewCatalogsWithExtra) => void,
 };
 
-const Slide = ({ id, item, active, direction, onToggleLibrary }: Props) => {
+const Slide = ({ id, item, active, direction }: Props) => {
     const { t } = useTranslation();
     const { groups, imdb } = useMetaLinks(item.links);
     const genres = groups.find(({ category }) => category === CONSTANTS.GENRES_LINK_CATEGORY)?.links.map(({ label }) => t(label)).join(', ') ?? null;
     const detailsHref = getMetaDetailsHref(item.deepLinks);
     const watchHref = item.deepLinks.player ?? item.deepLinks.metaDetailsStreams ?? item.deepLinks.metaDetailsVideos;
     const trailerHref = item.trailerStreams[0]?.deepLinks.player ?? null;
-    const libraryLabel = item.inLibrary ? t('REMOVE_FROM_LIB') : t('ADD_TO_LIB');
 
     return (
         <div
@@ -40,7 +39,7 @@ const Slide = ({ id, item, active, direction, onToggleLibrary }: Props) => {
             aria-hidden={!active}
         >
             <Button className={styles['title']} href={detailsHref ?? undefined} title={item.name}>
-                <Logo className={styles['logo']} logo={item.logo} name={item.name} />
+                <Logo className={styles['logo']} logo={logoOf(item)} name={item.name} />
             </Button>
             <Facts className={styles['facts']} items={[item.releaseInfo || getReleaseYear(item.released), item.runtime]} imdb={imdb}>
                 {
@@ -66,13 +65,14 @@ const Slide = ({ id, item, active, direction, onToggleLibrary }: Props) => {
                         :
                         null
                 }
-                <ToggleButton
-                    className={styles['toggle']}
-                    variant={'library'}
-                    on={item.inLibrary}
-                    label={libraryLabel}
-                    onClick={() => onToggleLibrary(item)}
-                />
+                {
+                    detailsHref !== null ?
+                        <Button className={styles['details']} href={detailsHref}>
+                            <div className={styles['label']}>{STRINGS.details}</div>
+                        </Button>
+                        :
+                        null
+                }
                 {
                     trailerHref !== null ?
                         <Button className={styles['round']} href={trailerHref} aria-label={t('TRAILER')}>

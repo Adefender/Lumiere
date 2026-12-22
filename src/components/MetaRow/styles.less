@@ -196,14 +196,14 @@
 
             .meta-item {
                 min-width: 0;
-                flex: 0 0 calc(100% / var(--items-per-row));
+                flex: 0 0 calc(100% / (var(--items-per-row) * var(--row-density, 1)));
             }
 
             @media only screen and (max-width: @large) {
                 --items-per-row: 9.25;
 
                 .poster-shape-landscape {
-                    flex-basis: calc(100% / (var(--items-per-row) - 1));
+                    flex-basis: calc(100% / ((var(--items-per-row) - 1) * var(--row-density, 1)));
                 }
             }
 

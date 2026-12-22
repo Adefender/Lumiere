@@ -3,7 +3,6 @@
 import React, { useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import classNames from 'classnames';
-import { useCore } from 'stremio/core';
 import Image from 'stremio/components/Image';
 import useRouteFocused, { useRouteActive } from 'stremio/common/useRouteFocused';
 import useMediaQuery from 'stremio/common/useMediaQuery';
@@ -12,6 +11,7 @@ import useCarousel from './useCarousel';
 import useSpotlightSwipe from './useSpotlightSwipe';
 import Slide from './Slide';
 import Pager from './Pager';
+import { hdBackgroundOf } from '../homeLayout/artwork';
 import styles from './Spotlight.less';
 
 type Props = {
@@ -27,7 +27,6 @@ const renderNothing = () => null;
 
 const Spotlight = ({ className, items, sentinelRef }: Props) => {
     const { t } = useTranslation();
-    const core = useCore();
     const id = useId();
     const sectionRef = useRef<HTMLElement>(null);
     const routeActive = useRouteActive();
@@ -42,16 +41,6 @@ const Spotlight = ({ className, items, sentinelRef }: Props) => {
 
     useSpotlightSwipe({ sectionRef, enabled: items.length > 1 && routeFocused, onPrevious, onNext });
 
-    const onToggleLibrary = (item: MetaItemPreviewCatalogsWithExtra) => {
-        core.transport.dispatch({
-            action: 'Ctx',
-            args: item.inLibrary ?
-                { action: 'RemoveFromLibrary', args: item.id }
-                :
-                { action: 'AddToLibrary', args: item }
-        });
-    };
-
     return (
         <section
             ref={sectionRef}
@@ -64,7 +53,13 @@ const Spotlight = ({ className, items, sentinelRef }: Props) => {
                     items.map((item, slide) => (
                         shown.has(item.id) ?
                             <div key={item.id} className={classNames(styles['backdrop'], { [styles['on']]: slide === index })}>
-                                <Image className={styles['image']} src={item.background ?? undefined} alt={''} renderFallback={renderNothing} />
+                                <Image
+                                    className={styles['image']}
+                                    src={hdBackgroundOf(item) ?? undefined}
+                                    fallbackSrc={item.background ?? undefined}
+                                    alt={''}
+                                    renderFallback={item.background ? undefined : renderNothing}
+                                />
                             </div>
                             :
                             null
@@ -80,7 +75,6 @@ const Spotlight = ({ className, items, sentinelRef }: Props) => {
                         item={item}
                         active={slide === index}
                         direction={direction}
-                        onToggleLibrary={onToggleLibrary}
                     />
                 ))
             }
