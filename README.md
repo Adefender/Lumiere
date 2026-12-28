@@ -7,7 +7,7 @@
 </div>
 
 An unofficial fan project based on [Stremio Web](https://github.com/Stremio/stremio-web), not made, endorsed or supported by Stremio.
-There is a matching app for Android TV: [BetterStremio-AndroidTV](https://github.com/Adefender/BetterStremio-AndroidTV).
+There is a matching app for Android TV: [Lumière for Android TV](https://github.com/Adefender/Lumiere-AndroidTV).
 
 ## ✨ What's different
 
