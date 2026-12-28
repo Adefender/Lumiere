@@ -1,0 +1,1807 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index dea7b68..56759db 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -16,7 +16,7 @@ checksum = "b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0"
+ dependencies = [
+  "cfg-if",
+  "cipher",
+- "cpufeatures 0.2.12",
++ "cpufeatures",
+ ]
+ 
+ [[package]]
+@@ -130,12 +130,6 @@ version = "0.23.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+ 
+-[[package]]
+-name = "base64ct"
+-version = "1.8.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+-
+ [[package]]
+ name = "bitflags"
+ version = "1.3.2"
+@@ -157,15 +151,6 @@ dependencies = [
+  "generic-array",
+ ]
+ 
+-[[package]]
+-name = "block-buffer"
+-version = "0.12.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
+-dependencies = [
+- "hybrid-array",
+-]
+-
+ [[package]]
+ name = "bumpalo"
+ version = "3.19.0"
+@@ -235,7 +220,7 @@ version = "0.4.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
+ dependencies = [
+- "crypto-common 0.1.6",
++ "crypto-common",
+  "inout",
+ ]
+ 
+@@ -281,12 +266,6 @@ version = "0.7.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "98cc8fbded0c607b7ba9dd60cd98df59af97e84d24e49c8557331cfc26d301ce"
+ 
+-[[package]]
+-name = "cmov"
+-version = "0.5.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+-
+ [[package]]
+ name = "colorchoice"
+ version = "1.0.0"
+@@ -324,18 +303,6 @@ dependencies = [
+  "syn 1.0.109",
+ ]
+ 
+-[[package]]
+-name = "const-oid"
+-version = "0.9.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
+-
+-[[package]]
+-name = "const-oid"
+-version = "0.10.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
+-
+ [[package]]
+ name = "constant_time_eq"
+ version = "0.3.1"
+@@ -352,16 +319,6 @@ dependencies = [
+  "libc",
+ ]
+ 
+-[[package]]
+-name = "core-foundation"
+-version = "0.10.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6"
+-dependencies = [
+- "core-foundation-sys",
+- "libc",
+-]
+-
+ [[package]]
+ name = "core-foundation-sys"
+ version = "0.8.6"
+@@ -377,15 +334,6 @@ dependencies = [
+  "libc",
+ ]
+ 
+-[[package]]
+-name = "cpufeatures"
+-version = "0.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
+-dependencies = [
+- "libc",
+-]
+-
+ [[package]]
+ name = "crc32fast"
+ version = "1.4.2"
+@@ -405,77 +353,12 @@ dependencies = [
+  "typenum",
+ ]
+ 
+-[[package]]
+-name = "crypto-common"
+-version = "0.2.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+-dependencies = [
+- "hybrid-array",
+-]
+-
+-[[package]]
+-name = "ctutils"
+-version = "0.4.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46e5308b8efe0682b61acf9a49226e64aadfad52dfe9d6e21566550b0bc3ae13"
+-dependencies = [
+- "cmov",
+-]
+-
+-[[package]]
+-name = "curve25519-dalek"
+-version = "4.1.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be"
+-dependencies = [
+- "cfg-if",
+- "cpufeatures 0.2.12",
+- "curve25519-dalek-derive",
+- "digest 0.10.7",
+- "fiat-crypto",
+- "rustc_version",
+- "subtle",
+- "zeroize",
+-]
+-
+-[[package]]
+-name = "curve25519-dalek-derive"
+-version = "0.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 2.0.104",
+-]
+-
+ [[package]]
+ name = "deflate64"
+ version = "0.1.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "da692b8d1080ea3045efaab14434d40468c3d8657e42abddfffca87b428f4c1b"
+ 
+-[[package]]
+-name = "der"
+-version = "0.7.10"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb"
+-dependencies = [
+- "const-oid 0.9.6",
+- "zeroize",
+-]
+-
+-[[package]]
+-name = "der"
+-version = "0.8.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
+-dependencies = [
+- "const-oid 0.10.3",
+- "zeroize",
+-]
+-
+ [[package]]
+ name = "deranged"
+ version = "0.5.9"
+@@ -499,22 +382,11 @@ version = "0.10.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+ dependencies = [
+- "block-buffer 0.10.4",
+- "crypto-common 0.1.6",
++ "block-buffer",
++ "crypto-common",
+  "subtle",
+ ]
+ 
+-[[package]]
+-name = "digest"
+-version = "0.11.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+-dependencies = [
+- "block-buffer 0.12.2",
+- "crypto-common 0.2.2",
+- "ctutils",
+-]
+-
+ [[package]]
+ name = "dirs"
+ version = "6.0.0"
+@@ -551,39 +423,6 @@ dependencies = [
+  "uuid 0.8.2",
+ ]
+ 
+-[[package]]
+-name = "ed25519"
+-version = "2.2.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "115531babc129696a58c64a4fef0a8bf9e9698629fb97e9e40767d235cfbcd53"
+-dependencies = [
+- "pkcs8 0.10.2",
+- "signature 2.2.0",
+-]
+-
+-[[package]]
+-name = "ed25519-dalek"
+-version = "2.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "70e796c081cee67dc755e1a36a0a172b897fab85fc3f6bc48307991f64e4eca9"
+-dependencies = [
+- "curve25519-dalek",
+- "ed25519",
+- "serde",
+- "sha2 0.10.8",
+- "subtle",
+- "zeroize",
+-]
+-
+-[[package]]
+-name = "encoding_rs"
+-version = "0.8.34"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b45de904aa0b010bce2ab45264d0631681847fa7b6f2eaa7dab7619943bc4f59"
+-dependencies = [
+- "cfg-if",
+-]
+-
+ [[package]]
+ name = "equivalent"
+ version = "1.0.1"
+@@ -606,12 +445,6 @@ version = "2.0.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "658bd65b1cf4c852a3cc96f18a8ce7b5640f6b703f905c7d74532294c2a63984"
+ 
+-[[package]]
+-name = "fiat-crypto"
+-version = "0.2.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
+-
+ [[package]]
+ name = "find-msvc-tools"
+ version = "0.1.18"
+@@ -758,25 +591,6 @@ dependencies = [
+  "wasm-bindgen",
+ ]
+ 
+-[[package]]
+-name = "h2"
+-version = "0.4.21"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b634322c4924093fe6a6e05ecbe5717cd3c6014934455f4ae8e5cf14ba3264a8"
+-dependencies = [
+- "atomic-waker",
+- "bytes",
+- "fnv",
+- "futures-core",
+- "futures-sink",
+- "http",
+- "indexmap",
+- "slab",
+- "tokio",
+- "tokio-util",
+- "tracing",
+-]
+-
+ [[package]]
+ name = "hashbrown"
+ version = "0.17.2"
+@@ -789,28 +603,13 @@ version = "0.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8"
+ 
+-[[package]]
+-name = "hex"
+-version = "0.4.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+-
+ [[package]]
+ name = "hmac"
+ version = "0.12.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
+ dependencies = [
+- "digest 0.10.7",
+-]
+-
+-[[package]]
+-name = "hmac"
+-version = "0.13.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
+-dependencies = [
+- "digest 0.11.3",
++ "digest",
+ ]
+ 
+ [[package]]
+@@ -853,15 +652,6 @@ version = "1.10.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
+ 
+-[[package]]
+-name = "hybrid-array"
+-version = "0.4.16"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
+-dependencies = [
+- "typenum",
+-]
+-
+ [[package]]
+ name = "hyper"
+ version = "1.13.1"
+@@ -870,9 +660,7 @@ checksum = "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c"
+ dependencies = [
+  "atomic-waker",
+  "bytes",
+- "futures-channel",
+  "futures-core",
+- "h2",
+  "http",
+  "http-body",
+  "httparse",
+@@ -883,21 +671,6 @@ dependencies = [
+  "want",
+ ]
+ 
+-[[package]]
+-name = "hyper-rustls"
+-version = "0.27.10"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53"
+-dependencies = [
+- "http",
+- "hyper",
+- "hyper-util",
+- "rustls",
+- "tokio",
+- "tokio-rustls",
+- "tower-service",
+-]
+-
+ [[package]]
+ name = "hyper-tls"
+ version = "0.6.0"
+@@ -934,11 +707,9 @@ dependencies = [
+  "pin-project-lite",
+  "socket2",
+  "sync_wrapper",
+- "system-configuration",
+  "tokio",
+  "tower-service",
+  "tracing",
+- "windows-registry",
+ ]
+ 
+ [[package]]
+@@ -1044,16 +815,6 @@ dependencies = [
+  "wasm-bindgen",
+ ]
+ 
+-[[package]]
+-name = "keccak"
+-version = "0.2.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6e02f1e37c90b7e3bbc99980de74d43c7e4c926069ab6265c66237d9b1e90fa8"
+-dependencies = [
+- "cfg-if",
+- "cpufeatures 0.3.2",
+-]
+-
+ [[package]]
+ name = "lazy_static"
+ version = "1.4.0"
+@@ -1153,12 +914,6 @@ version = "2.7.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "523dc4f511e55ab87b694dc30d0f820d60906ef06413f93d4d7a1385599cc149"
+ 
+-[[package]]
+-name = "mime"
+-version = "0.3.17"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6877bb514081ee2a7ff5ef9de3281f14a4dd4bceac4c09388074a6b5df8a139a"
+-
+ [[package]]
+ name = "miniz_oxide"
+ version = "0.8.9"
+@@ -1368,8 +1123,8 @@ version = "0.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f8ed6a7761f76e3b9f92dfb0a60a6a6477c61024b775147ff0973a02653abaf2"
+ dependencies = [
+- "digest 0.10.7",
+- "hmac 0.12.1",
++ "digest",
++ "hmac",
+ ]
+ 
+ [[package]]
+@@ -1390,45 +1145,12 @@ version = "0.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184"
+ 
+-[[package]]
+-name = "pkcs8"
+-version = "0.10.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f950b2377845cebe5cf8b5165cb3cc1a5e0fa5cfa3e1f7f55707d8fd82e0a7b7"
+-dependencies = [
+- "der 0.7.10",
+- "spki 0.7.3",
+-]
+-
+-[[package]]
+-name = "pkcs8"
+-version = "0.11.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "451913da69c775a56034ea8d9003d27ee8948e12443eae7c038ba100a4f21cb7"
+-dependencies = [
+- "der 0.8.3",
+- "spki 0.8.1",
+-]
+-
+ [[package]]
+ name = "pkg-config"
+ version = "0.3.30"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d231b230927b5e4ad203db57bbcbee2802f6bce620b1e4a9024a07d94e2907ec"
+ 
+-[[package]]
+-name = "plist"
+-version = "1.10.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cb7a42747bbcc4374e6922a15040dccacf720e4ce48a77e668f7116b9aa19a0a"
+-dependencies = [
+- "base64 0.23.1",
+- "indexmap",
+- "quick-xml",
+- "serde",
+- "time",
+-]
+-
+ [[package]]
+ name = "plotters"
+ version = "0.3.5"
+@@ -1453,12 +1175,6 @@ version = "0.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391"
+ 
+-[[package]]
+-name = "ppv-lite86"
+-version = "0.2.17"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5b40af805b3121feab8a3c29f04d8ad262fa8e0561883e7653e024ae4479e6de"
+-
+ [[package]]
+ name = "proc-macro-crate"
+ version = "0.1.5"
+@@ -1477,15 +1193,6 @@ dependencies = [
+  "unicode-ident",
+ ]
+ 
+-[[package]]
+-name = "quick-xml"
+-version = "0.42.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "41b1177fdf999d2321d3fb46ff47159d9c1fb9ad66a4879f8c50a0b504615e9b"
+-dependencies = [
+- "memchr",
+-]
+-
+ [[package]]
+ name = "quote"
+ version = "1.0.47"
+@@ -1501,42 +1208,6 @@ version = "5.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
+ 
+-[[package]]
+-name = "rand"
+-version = "0.8.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404"
+-dependencies = [
+- "libc",
+- "rand_chacha",
+- "rand_core 0.6.4",
+-]
+-
+-[[package]]
+-name = "rand_chacha"
+-version = "0.3.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
+-dependencies = [
+- "ppv-lite86",
+- "rand_core 0.6.4",
+-]
+-
+-[[package]]
+-name = "rand_core"
+-version = "0.6.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+-dependencies = [
+- "getrandom 0.2.12",
+-]
+-
+-[[package]]
+-name = "rand_core"
+-version = "0.10.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+-
+ [[package]]
+ name = "redox_syscall"
+ version = "0.4.1"
+@@ -1594,21 +1265,17 @@ checksum = "eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147"
+ dependencies = [
+  "base64 0.22.0",
+  "bytes",
+- "encoding_rs",
+  "futures-channel",
+  "futures-core",
+  "futures-util",
+- "h2",
+  "http",
+  "http-body",
+  "http-body-util",
+  "hyper",
+- "hyper-rustls",
+  "hyper-tls",
+  "hyper-util",
+  "js-sys",
+  "log",
+- "mime",
+  "native-tls",
+  "percent-encoding",
+  "pin-project-lite",
+@@ -1628,29 +1295,6 @@ dependencies = [
+  "web-sys",
+ ]
+ 
+-[[package]]
+-name = "ring"
+-version = "0.17.14"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7"
+-dependencies = [
+- "cc",
+- "cfg-if",
+- "getrandom 0.2.12",
+- "libc",
+- "untrusted",
+- "windows-sys 0.52.0",
+-]
+-
+-[[package]]
+-name = "rustc_version"
+-version = "0.4.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
+-dependencies = [
+- "semver",
+-]
+-
+ [[package]]
+ name = "rustix"
+ version = "0.38.32"
+@@ -1664,19 +1308,6 @@ dependencies = [
+  "windows-sys 0.52.0",
+ ]
+ 
+-[[package]]
+-name = "rustls"
+-version = "0.23.49"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
+-dependencies = [
+- "once_cell",
+- "rustls-pki-types",
+- "rustls-webpki",
+- "subtle",
+- "zeroize",
+-]
+-
+ [[package]]
+ name = "rustls-pki-types"
+ version = "1.16.0"
+@@ -1686,17 +1317,6 @@ dependencies = [
+  "zeroize",
+ ]
+ 
+-[[package]]
+-name = "rustls-webpki"
+-version = "0.103.17"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
+-dependencies = [
+- "ring",
+- "rustls-pki-types",
+- "untrusted",
+-]
+-
+ [[package]]
+ name = "rustversion"
+ version = "1.0.21"
+@@ -1731,7 +1351,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "897b2245f0b511c87893af39b033e5ca9cce68824c4d7e7630b5a1d339658d02"
+ dependencies = [
+  "bitflags 2.13.2",
+- "core-foundation 0.9.4",
++ "core-foundation",
+  "core-foundation-sys",
+  "libc",
+  "security-framework-sys",
+@@ -1833,8 +1453,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e3bf829a2d51ab4a5ddf1352d8470c140cadc8301b2ae1789db023f01cedd6ba"
+ dependencies = [
+  "cfg-if",
+- "cpufeatures 0.2.12",
+- "digest 0.10.7",
++ "cpufeatures",
++ "digest",
+ ]
+ 
+ [[package]]
+@@ -1844,30 +1464,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "793db75ad2bcafc3ffa7c68b215fee268f537982cd901d132f89c6343f3a3dc8"
+ dependencies = [
+  "cfg-if",
+- "cpufeatures 0.2.12",
+- "digest 0.10.7",
+-]
+-
+-[[package]]
+-name = "sha2"
+-version = "0.11.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+-dependencies = [
+- "cfg-if",
+- "cpufeatures 0.3.2",
+- "digest 0.11.3",
+-]
+-
+-[[package]]
+-name = "shake"
+-version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
+-dependencies = [
+- "digest 0.11.3",
+- "keccak",
+- "sponge-cursor",
++ "cpufeatures",
++ "digest",
+ ]
+ 
+ [[package]]
+@@ -1876,24 +1474,6 @@ version = "2.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+ 
+-[[package]]
+-name = "signature"
+-version = "2.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "77549399552de45a898a580c1b41d445bf730df867cc44e6c0233bbc4b8329de"
+-dependencies = [
+- "rand_core 0.6.4",
+-]
+-
+-[[package]]
+-name = "signature"
+-version = "3.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5"
+-dependencies = [
+- "rand_core 0.10.1",
+-]
+-
+ [[package]]
+ name = "simd-adler32"
+ version = "0.3.7"
+@@ -1909,25 +1489,6 @@ dependencies = [
+  "autocfg",
+ ]
+ 
+-[[package]]
+-name = "slh-dsa"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0dd7976c8380341ee0de5d3f492465e8dd7d4f8a8d77819676346de9143313a8"
+-dependencies = [
+- "const-oid 0.10.3",
+- "digest 0.11.3",
+- "hmac 0.13.0",
+- "hybrid-array",
+- "pkcs8 0.11.0",
+- "rand_core 0.10.1",
+- "sha2 0.11.3",
+- "shake",
+- "signature 3.0.0",
+- "typenum",
+- "zerocopy",
+-]
+-
+ [[package]]
+ name = "smallvec"
+ version = "1.13.2"
+@@ -1953,32 +1514,6 @@ dependencies = [
+  "lock_api",
+ ]
+ 
+-[[package]]
+-name = "spki"
+-version = "0.7.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d91ed6c858b01f942cd56b37a94b3e0a1798290327d1236e4d9cf4eaca44d29d"
+-dependencies = [
+- "base64ct",
+- "der 0.7.10",
+-]
+-
+-[[package]]
+-name = "spki"
+-version = "0.8.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7ef958a98b9d5da290cfc78946e9f3e61e1e62a18db0d92cac0b83cc161491a9"
+-dependencies = [
+- "base64ct",
+- "der 0.8.3",
+-]
+-
+-[[package]]
+-name = "sponge-cursor"
+-version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
+-
+ [[package]]
+ name = "stremio-shell-ng"
+ version = "5.0.31"
+@@ -1998,12 +1533,12 @@ dependencies = [
+  "once_cell",
+  "open",
+  "parse-display",
+- "rand",
++ "reqwest",
+  "semver",
+  "serde",
+  "serde_json",
+  "serde_test",
+- "stremio-updater",
++ "sha2",
+  "url",
+  "urlencoding",
+  "uuid 1.20.0",
+@@ -2016,29 +1551,6 @@ dependencies = [
+  "zip-extract",
+ ]
+ 
+-[[package]]
+-name = "stremio-updater"
+-version = "0.1.0"
+-source = "git+https://github.com/Stremio/stremio-updater.git?tag=v0.1.0#04f7a8236a9b93f54931a534781ae9be072a6f46"
+-dependencies = [
+- "base64 0.22.0",
+- "core-foundation 0.9.4",
+- "ed25519-dalek",
+- "hex",
+- "plist",
+- "reqwest",
+- "security-framework",
+- "semver",
+- "serde",
+- "serde_json",
+- "sha2 0.10.8",
+- "slh-dsa",
+- "thiserror",
+- "time",
+- "url",
+- "windows-sys 0.61.2",
+-]
+-
+ [[package]]
+ name = "stretch"
+ version = "0.3.2"
+@@ -2126,27 +1638,6 @@ dependencies = [
+  "futures-core",
+ ]
+ 
+-[[package]]
+-name = "system-configuration"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "501336eb7ba9e417300a6a0fa985721065467aa83a6dcf0422a8e43e4c0328fa"
+-dependencies = [
+- "bitflags 2.13.2",
+- "core-foundation 0.10.1",
+- "system-configuration-sys",
+-]
+-
+-[[package]]
+-name = "system-configuration-sys"
+-version = "0.6.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e1d1b10ced5ca923a1fcb8d03e96b8d3268065d724548c0211415ff6ac6bac4"
+-dependencies = [
+- "core-foundation-sys",
+- "libc",
+-]
+-
+ [[package]]
+ name = "tempfile"
+ version = "3.10.1"
+@@ -2190,7 +1681,6 @@ dependencies = [
+  "powerfmt",
+  "serde_core",
+  "time-core",
+- "time-macros",
+ ]
+ 
+ [[package]]
+@@ -2199,16 +1689,6 @@ version = "0.1.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109"
+ 
+-[[package]]
+-name = "time-macros"
+-version = "0.2.32"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85"
+-dependencies = [
+- "num-conv",
+- "time-core",
+-]
+-
+ [[package]]
+ name = "tinyvec"
+ version = "1.6.0"
+@@ -2248,30 +1728,6 @@ dependencies = [
+  "tokio",
+ ]
+ 
+-[[package]]
+-name = "tokio-rustls"
+-version = "0.26.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c9cc2678c2cdd569ef8215e2afd7954ada2ae20b4fdd2c5fe6139a3b02d105db"
+-dependencies = [
+- "rustls",
+- "tokio",
+-]
+-
+-[[package]]
+-name = "tokio-util"
+-version = "0.7.10"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5419f34732d9eb6ee4c3578b7989078579b7f039cbbb9ca2c4da015749371e15"
+-dependencies = [
+- "bytes",
+- "futures-core",
+- "futures-sink",
+- "pin-project-lite",
+- "tokio",
+- "tracing",
+-]
+-
+ [[package]]
+ name = "toml"
+ version = "0.5.11"
+@@ -2399,12 +1855,6 @@ version = "0.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e51733f11c9c4f72aa0c160008246859e340b00807569a0da0e7a1079b27ba85"
+ 
+-[[package]]
+-name = "untrusted"
+-version = "0.9.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
+-
+ [[package]]
+ name = "url"
+ version = "2.5.0"
+@@ -2654,41 +2104,6 @@ version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+ 
+-[[package]]
+-name = "windows-link"
+-version = "0.101.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
+-
+-[[package]]
+-name = "windows-registry"
+-version = "0.101.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "12fbe4d85e19fcacc2735a3585205c4fb144b6a434db14d4c17919f2caca2ae7"
+-dependencies = [
+- "windows-link 0.101.0",
+- "windows-result",
+- "windows-strings",
+-]
+-
+-[[package]]
+-name = "windows-result"
+-version = "0.101.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a02baed928b12dbc90e3a37d1504af179d275e13427510f6bcded0607c9251a7"
+-dependencies = [
+- "windows-link 0.101.0",
+-]
+-
+-[[package]]
+-name = "windows-strings"
+-version = "0.101.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3301e29c2a308301e0e84fe4242684b1310864f3e15aba65b4ae41f1a44f7f95"
+-dependencies = [
+- "windows-link 0.101.0",
+-]
+-
+ [[package]]
+ name = "windows-sys"
+ version = "0.48.0"
+@@ -2713,7 +2128,7 @@ version = "0.61.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+ dependencies = [
+- "windows-link 0.2.1",
++ "windows-link",
+ ]
+ 
+ [[package]]
+@@ -2858,26 +2273,6 @@ dependencies = [
+  "bitflags 2.13.2",
+ ]
+ 
+-[[package]]
+-name = "zerocopy"
+-version = "0.8.66"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a"
+-dependencies = [
+- "zerocopy-derive",
+-]
+-
+-[[package]]
+-name = "zerocopy-derive"
+-version = "0.8.66"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 2.0.104",
+-]
+-
+ [[package]]
+ name = "zeroize"
+ version = "1.8.1"
+@@ -2912,7 +2307,7 @@ dependencies = [
+  "deflate64",
+  "flate2",
+  "getrandom 0.3.3",
+- "hmac 0.12.1",
++ "hmac",
+  "indexmap",
+  "liblzma",
+  "memchr",
+diff --git a/Cargo.toml b/Cargo.toml
+index d3d1e9b..5069245 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -53,8 +53,8 @@ flume = "0.11"
+ whoami = "1.5"
+ anyhow = "1"
+ semver = "1"
+-stremio-updater = { git = "https://github.com/Stremio/stremio-updater.git", tag = "v0.1.0" }
+-rand = "0.8"
++reqwest = { version = "0.12", default-features = false, features = ["blocking", "native-tls"] }
++sha2 = "0.10"
+ url = { version = "2", features = ["serde"] }
+ uuid = { version = "1.19", features = ["v4"]}
+ dirs = "6"
+diff --git a/build.rs b/build.rs
+index d81f5c7..6f7abaa 100644
+--- a/build.rs
++++ b/build.rs
+@@ -5,7 +5,13 @@ extern crate winres;
+ fn main() {
+     let now = Local::now();
+     let copyright = format!("Copyright © {} Smart Code OOD", now.year());
+-    let exe_name = format!("{}.exe", env::var("CARGO_PKG_NAME").unwrap());
++    println!("cargo:rerun-if-env-changed=LUMIERE_VERSION");
++    let version = env::var("LUMIERE_VERSION").unwrap_or_else(|_| "0.0.0".to_string());
++    println!("cargo:rustc-env=LUMIERE_VERSION={}", version);
++    let number = version
++        .split('.')
++        .fold(0u64, |all, part| (all << 16) | part.parse::<u64>().unwrap())
++        << 16;
+     let mut res = winres::WindowsResource::new();
+     res.set_manifest(
+         r#"
+@@ -32,9 +38,14 @@ fn main() {
+     </assembly>
+     "#,
+     );
+-    res.set("FileDescription", "Freedom to Stream");
++    res.set_version_info(winres::VersionInfo::FILEVERSION, number);
++    res.set_version_info(winres::VersionInfo::PRODUCTVERSION, number);
++    res.set("FileVersion", &version);
++    res.set("ProductVersion", &version);
++    res.set("ProductName", "Lumière");
++    res.set("FileDescription", "Lumière");
+     res.set("LegalCopyright", &copyright);
+-    res.set("OriginalFilename", &exe_name);
++    res.set("OriginalFilename", "Lumiere.exe");
+     res.set_icon_with_id("images/stremio.ico", "MAINICON");
+     res.append_rc_content(r##"SPLASHIMAGE IMAGE "images/stremio.png""##);
+     res.compile().unwrap();
+@@ -48,6 +59,9 @@ fn main() {
+     };
+     println!("cargo:rustc-env=ARCH={}", arch);
+     println!("cargo:rustc-link-arg={}", flags);
++    // It is in Stremio's folder, see stremio_files.rs.
++    println!("cargo:rustc-link-arg=/DELAYLOAD:libmpv-2.dll");
++    println!("cargo:rustc-link-arg=delayimp.lib");
+     let archive = fs::read(archive).unwrap();
+     let target_dir = PathBuf::from(".");
+     zip_extract::extract(Cursor::new(archive), &target_dir, true).ok();
+diff --git a/src/main.rs b/src/main.rs
+index 2e83703..12b4e1a 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -11,10 +11,10 @@ mod stremio_app;
+ use crate::stremio_app::{
+     acquire_single_instance,
+     constants::{
+-        DEV_ENDPOINT, IPC_ATTEMPTS, IPC_PATH, IPC_RETRY_DELAY, SERVER_IPC_KEY, STA_ENDPOINT,
+-        STREMIO_SERVER_DEV_MODE, WEB_ENDPOINT,
++        APP_NAME, DEV_ENDPOINT, IPC_ATTEMPTS, IPC_PATH, IPC_RETRY_DELAY, SERVER_IPC_KEY,
++        STA_ENDPOINT, STREMIO_DOWNLOADS, STREMIO_SERVER_DEV_MODE, WEB_ENDPOINT,
+     },
+-    MainWindow, SingleInstance,
++    stremio_files, MainWindow, SingleInstance,
+ };
+ 
+ #[derive(Parser, Debug)]
+@@ -39,12 +39,11 @@ struct Opt {
+     staging: bool,
+     #[clap(long, default_value = WEB_ENDPOINT, help = "Override the WebUI URL")]
+     webui_url: String,
+-    #[clap(long, help = "Ovveride autoupdater endpoint")]
++    #[clap(
++        long,
++        help = "Another address on this computer for updates, for testing"
++    )]
+     autoupdater_endpoint: Option<Url>,
+-    #[clap(long, help = "Forces reinstalling current version")]
+-    force_update: bool,
+-    #[clap(long, help = "Check for RC updates")]
+-    release_candidate: bool,
+     #[clap(
+         long,
+         default_value = "",
+@@ -93,6 +92,20 @@ fn main() {
+     };
+     // END IPC
+ 
++    let player = stremio_files::folder().is_some_and(|folder| stremio_files::load_player(&folder));
++    if !player {
++        let choice = nwg::message(&nwg::MessageParams {
++            title: APP_NAME,
++            content: "Lumière needs the Stremio app for Windows, which provides the player.\n\nOpen Stremio's download page? Start Lumière again once it's installed.",
++            buttons: nwg::MessageButtons::YesNo,
++            icons: nwg::MessageIcons::Question,
++        });
++        if choice == nwg::MessageChoice::Yes {
++            open::that(STREMIO_DOWNLOADS).ok();
++        }
++        exit(1);
++    }
++
+     std::env::set_var(
+         STREMIO_SERVER_DEV_MODE,
+         if opt.development { "true" } else { "false" },
+@@ -115,8 +128,6 @@ fn main() {
+         dev_tools: opt.development || opt.dev_tools,
+         start_hidden: opt.start_hidden,
+         autoupdater_endpoint: opt.autoupdater_endpoint,
+-        force_update: opt.force_update,
+-        release_candidate: opt.release_candidate,
+         ..Default::default()
+     })
+     .expect("Failed to build UI");
+diff --git a/src/stremio_app/app.rs b/src/stremio_app/app.rs
+index 07fd744..c3928e7 100644
+--- a/src/stremio_app/app.rs
++++ b/src/stremio_app/app.rs
+@@ -1,6 +1,5 @@
+ use native_windows_derive::NwgUi;
+ use native_windows_gui as nwg;
+-use rand::Rng;
+ use serde_json;
+ use std::{
+     cell::{Cell, RefCell},
+@@ -22,8 +21,8 @@ use winapi::{
+ 
+ use crate::stremio_app::{
+     constants::{
+-        safe_url, web_endpoint_with_streaming_server, APP_NAME, UPDATE_ENDPOINT, UPDATE_INTERVAL,
+-        WEB_ENDPOINT, WINDOW_MIN_HEIGHT, WINDOW_MIN_WIDTH,
++        safe_url, web_endpoint_with_streaming_server, APP_NAME, RELEASES_PAGE, UPDATE_INTERVAL,
++        VERSION, WEB_ENDPOINT, WINDOW_MIN_HEIGHT, WINDOW_MIN_WIDTH,
+     },
+     ipc::{CacheDirectoryRequest, RPCRequest, RPCResponse},
+     mpv_config,
+@@ -41,10 +40,11 @@ use super::stremio_server::{ServerEvent, StremioServer};
+ use super::{audio_output::AudioOutput, discord::DiscordRpc};
+ 
+ const WEBUI_RETRY_DELAYS_SECS: [u64; 2] = [2, 5];
++/// Sent to the updater by the button in Settings, which gets an answer in any case.
++const CHECK_BY_HAND: &str = "check_by_hand";
+ const WEBUI_READY_TIMEOUT_SECS: u64 = 30;
+ const WEBUI_RETRY_READY_TIMEOUT_SECS: u64 = 15;
+-const WEBUI_UNREACHABLE: &str = "Stremio couldn't load its interface. \
+-    Check your internet connection, VPN or firewall, then click Retry.";
++const WEBUI_UNREACHABLE: &str = "Lumière couldn't load its interface. Click Retry, or restart the computer if it happens again.";
+ 
+ pub enum WebUiEvent {
+     Ready,
+@@ -75,8 +75,6 @@ pub struct MainWindow {
+     pub dev_tools: bool,
+     pub start_hidden: bool,
+     pub autoupdater_endpoint: Option<Url>,
+-    pub force_update: bool,
+-    pub release_candidate: bool,
+     pub requested_fullscreen: Arc<Mutex<Option<bool>>>,
+     pub requested_mini_player: Arc<Mutex<Option<bool>>>,
+     pub mini_player_active: Cell<bool>,
+@@ -284,8 +282,6 @@ impl MainWindow {
+         });
+ 
+         let autoupdater_endpoint = self.autoupdater_endpoint.clone();
+-        let force_update = self.force_update;
+-        let release_candidate = self.release_candidate;
+         let pending_update = Arc::new(Mutex::new(None));
+         let pending_update_web = pending_update.clone();
+ 
+@@ -293,30 +289,19 @@ impl MainWindow {
+             if let Err(error) = updater::cleanup_updates() {
+                 eprintln!("Failed to clean up previous updates: {error}");
+             }
++            // The first check waits for the page, which shows the result.
++            let Ok(mut request) = updater_rx.recv() else {
++                return;
++            };
+             loop {
+-                if let Ok(msg) = updater_rx.recv() {
+-                    if msg == "check_for_update" {
+-                        break;
+-                    }
+-                }
+-            }
+-
+-            loop {
+-                let updater_endpoint = if let Some(ref endpoint) = autoupdater_endpoint {
+-                    endpoint.clone()
+-                } else {
+-                    let mut rng = rand::thread_rng();
+-                    let index = rng.gen_range(0..UPDATE_ENDPOINT.len());
+-                    let mut url = Url::parse(UPDATE_ENDPOINT[index]).unwrap();
+-                    url.query_pairs_mut().append_pair("arch", env!("ARCH"));
+-                    if release_candidate {
+-                        url.query_pairs_mut().append_pair("rc", "true");
+-                    }
+-                    url
+-                };
+-
+-                match updater::autoupdate(&updater_endpoint, release_candidate, force_update) {
+-                    Ok(update) => {
++                let by_hand = request == CHECK_BY_HAND;
++                let ready = pending_update
++                    .lock()
++                    .unwrap()
++                    .as_ref()
++                    .map(|update: &updater::Update| update.version.clone());
++                match updater::autoupdate(autoupdater_endpoint.as_ref(), ready.as_ref()) {
++                    Ok(Some(update)) => {
+                         println!("New version ready to install v{}", update.version);
+                         let previous = pending_update.lock().unwrap().replace(update);
+                         if let Some(previous) = previous {
+@@ -324,10 +309,37 @@ impl MainWindow {
+                         }
+                         web_tx_upd.send(RPCResponse::update_available()).ok();
+                     }
+-                    Err(e) => eprintln!("Failed to fetch updates: {e}"),
++                    Ok(None) if ready.is_some() => {
++                        if by_hand {
++                            web_tx_upd.send(RPCResponse::update_available()).ok();
++                        }
++                    }
++                    Ok(None) => {
++                        println!("No newer version than v{VERSION}");
++                        if by_hand {
++                            nwg::simple_message(
++                                APP_NAME,
++                                &format!("Lumière {VERSION} is the newest version."),
++                            );
++                        }
++                    }
++                    Err(e) => {
++                        eprintln!("Failed to fetch updates: {e}");
++                        if by_hand {
++                            nwg::error_message(
++                                APP_NAME,
++                                &format!("Lumière couldn't check for updates: {e}"),
++                            );
++                        }
++                    }
+                 }
+ 
+-                thread::sleep(time::Duration::from_secs(UPDATE_INTERVAL));
++                let interval = time::Duration::from_secs(UPDATE_INTERVAL);
++                request = match updater_rx.recv_timeout(interval) {
++                    Ok(request) => request,
++                    Err(flume::RecvTimeoutError::Timeout) => String::new(),
++                    Err(flume::RecvTimeoutError::Disconnected) => return,
++                };
+             }
+         }); // thread
+ 
+@@ -557,11 +569,14 @@ impl MainWindow {
+                                 update.cleanup();
+                                 nwg::error_message(
+                                     APP_NAME,
+-                                    "Stremio couldn't install the update.\n\nDownload the latest version from https://www.stremio.com/downloads",
++                                    &format!("Lumière couldn't install the update.\n\nDownload the latest version from {RELEASES_PAGE}"),
+                                 );
+                             }
+                         }
+                     }
++                    Some("check-for-updates") => {
++                        updater_tx_web.send(CHECK_BY_HAND.to_owned()).ok();
++                    }
+                     Some("audio-output-get") => audio_output.send(),
+                     Some("discord-connect") => {
+                         if let Err(e) = discord_rpc.connect() {
+@@ -645,11 +660,7 @@ impl MainWindow {
+         self.webui_retries.set(0);
+         if let Err(error) = self.webview.navigate(endpoint) {
+             self.splash_screen.hide();
+-            nwg::modal_error_message(
+-                &self.window,
+-                "Cannot load Stremio Web UI",
+-                &error.to_string(),
+-            );
++            nwg::modal_error_message(&self.window, "Cannot load Lumière", &error.to_string());
+         } else {
+             self.start_webui_deadline();
+         }
+@@ -696,7 +707,7 @@ impl MainWindow {
+         let choice = nwg::modal_message(
+             &self.window,
+             &nwg::MessageParams {
+-                title: "Stremio",
++                title: APP_NAME,
+                 content: details,
+                 buttons: nwg::MessageButtons::RetryCancel,
+                 icons: nwg::MessageIcons::Error,
+@@ -757,12 +768,12 @@ impl MainWindow {
+                     self.splash_screen.hide();
+                     self.on_show();
+                     let content = format!(
+-                        "Stremio's local streaming server is unavailable.\n\n{details}\n\nChoose Retry to start the server again, or Cancel to exit Stremio."
++                        "Stremio's local streaming server is unavailable.\n\n{details}\n\nChoose Retry to start the server again, or Cancel to exit Lumière."
+                     );
+                     let choice = nwg::modal_message(
+                         &self.window,
+                         &nwg::MessageParams {
+-                            title: "Stremio server",
++                            title: APP_NAME,
+                             content: &content,
+                             buttons: nwg::MessageButtons::RetryCancel,
+                             icons: nwg::MessageIcons::Error,
+diff --git a/src/stremio_app/constants.rs b/src/stremio_app/constants.rs
+index 0794b9f..766ef81 100644
+--- a/src/stremio_app/constants.rs
++++ b/src/stremio_app/constants.rs
+@@ -1,23 +1,26 @@
+ use std::time::Duration;
+ use url::Url;
+ 
+-pub const APP_NAME: &str = "Stremio";
+-pub const IPC_PATH: &str = "//./pipe/com.stremio5.";
++pub const APP_NAME: &str = "Lumière";
++pub const VERSION: &str = env!("LUMIERE_VERSION");
++/// Folder for the settings of this program, in both AppData folders.
++pub const SETTINGS_DIR: &str = "Lumiere";
++pub const STREMIO_DOWNLOADS: &str = "https://www.stremio.com/downloads";
++pub const IPC_PATH: &str = "//./pipe/com.lumiere.";
+ pub const IPC_ATTEMPTS: u32 = 10;
+ pub const IPC_RETRY_DELAY: Duration = Duration::from_millis(100);
+ pub const DEV_ENDPOINT: &str = "http://127.0.0.1:11470";
+-pub const WEB_ENDPOINT: &str = "https://web.stremio.com/";
++/// Served by web-server.js, inside the streaming server's process.
++pub const WEB_ENDPOINT: &str = "http://localhost:11480/";
+ pub const STA_ENDPOINT: &str = "https://staging.strem.io/";
+ pub const WINDOW_MIN_WIDTH: i32 = 1000;
+ pub const WINDOW_MIN_HEIGHT: i32 = 600;
+ pub const MINI_PLAYER_MIN_WIDTH: i32 = 384;
+ pub const MINI_PLAYER_MIN_HEIGHT: i32 = 216;
+-pub const UPDATE_INTERVAL: u64 = 12 * 60 * 60;
+-pub const UPDATE_ENDPOINT: [&str; 3] = [
+-    "https://www.strem.io/updater/check?product=stremio-shell-ng",
+-    "https://www.stremio.com/updater/check?product=stremio-shell-ng",
+-    "https://www.stremio.net/updater/check?product=stremio-shell-ng",
+-];
++pub const UPDATE_INTERVAL: u64 = 60 * 60;
++pub const UPDATE_ENDPOINT: &str = "https://api.github.com/repos/Adefender/Lumiere/releases/latest";
++pub const UPDATE_DOWNLOADS: &str = "https://github.com/Adefender/Lumiere/releases/download/";
++pub const RELEASES_PAGE: &str = "https://github.com/Adefender/Lumiere/releases/latest";
+ pub const STREMIO_SERVER_DEV_MODE: &str = "STREMIO_SERVER_DEV_MODE";
+ pub const SRV_BUFFER_SIZE: usize = 1024;
+ pub const SERVER_IPC_KEY: &str = "SERVER_IPC_KEY";
+diff --git a/src/stremio_app/ipc.rs b/src/stremio_app/ipc.rs
+index e81e415..94de7ce 100644
+--- a/src/stremio_app/ipc.rs
++++ b/src/stremio_app/ipc.rs
+@@ -2,10 +2,9 @@ use serde::{Deserialize, Serialize};
+ use serde_json::{self, json};
+ use std::cell::RefCell;
+ 
++use crate::stremio_app::constants::VERSION;
+ use crate::stremio_app::gpu_video_processing;
+ 
+-const VERSION: &str = env!("CARGO_PKG_VERSION");
+-
+ pub type Channel = RefCell<Option<(flume::Sender<String>, flume::Receiver<String>)>>;
+ 
+ #[derive(Clone, Deserialize)]
+@@ -120,6 +119,12 @@ impl RPCResponse {
+                             "".to_string(),
+                             "true".to_string(),
+                         ],
++                        vec![
++                            "".to_string(),
++                            "appUpdates".to_string(),
++                            "".to_string(),
++                            "true".to_string(),
++                        ],
+                         vec![
+                             "".to_string(),
+                             "mpvConfig".to_string(),
+diff --git a/src/stremio_app/mod.rs b/src/stremio_app/mod.rs
+index 38b8418..360cc36 100644
+--- a/src/stremio_app/mod.rs
++++ b/src/stremio_app/mod.rs
+@@ -13,6 +13,7 @@ pub use ipc::RPCResponse;
+ pub mod named_pipe;
+ pub mod open_media;
+ pub mod splash;
++pub mod stremio_files;
+ pub mod systray;
+ pub mod window_helper;
+ pub mod window_settings;
+diff --git a/src/stremio_app/stremio_files.rs b/src/stremio_app/stremio_files.rs
+new file mode 100644
+index 0000000..ceeab39
+--- /dev/null
++++ b/src/stremio_app/stremio_files.rs
+@@ -0,0 +1,38 @@
++//! The installed Stremio app, which has the player (libmpv) and the streaming server.
++use std::{
++    env, iter,
++    os::windows::ffi::OsStrExt,
++    path::{Path, PathBuf},
++};
++use winapi::um::libloaderapi::LoadLibraryExW;
++
++const LOAD_WITH_ALTERED_SEARCH_PATH: u32 = 8;
++const NEEDED: [&str; 3] = ["libmpv-2.dll", "stremio-runtime.exe", "server.js"];
++
++pub fn folder() -> Option<PathBuf> {
++    let folder = PathBuf::from(env::var_os("LOCALAPPDATA")?)
++        .join("Programs")
++        .join("Stremio");
++    NEEDED
++        .iter()
++        .all(|file| folder.join(file).is_file())
++        .then_some(folder)
++}
++
++/// libmpv is linked to be loaded on first use. Loading it here by its full path makes Windows use this one.
++pub fn load_player(folder: &Path) -> bool {
++    let file: Vec<u16> = folder
++        .join("libmpv-2.dll")
++        .as_os_str()
++        .encode_wide()
++        .chain(iter::once(0))
++        .collect();
++    unsafe {
++        !LoadLibraryExW(
++            file.as_ptr(),
++            std::ptr::null_mut(),
++            LOAD_WITH_ALTERED_SEARCH_PATH,
++        )
++        .is_null()
++    }
++}
+diff --git a/src/stremio_app/stremio_player/player.rs b/src/stremio_app/stremio_player/player.rs
+index a815245..6bf8282 100644
+--- a/src/stremio_app/stremio_player/player.rs
++++ b/src/stremio_app/stremio_player/player.rs
+@@ -424,8 +424,8 @@ fn create_mpv(window_handle: HWND) -> Mpv {
+             };
+         }
+         set_property!("wid", window_handle as i64);
+-        set_property!("title", "Stremio");
+-        set_property!("audio-client-name", "Stremio");
++        set_property!("title", "Lumière");
++        set_property!("audio-client-name", "Lumière");
+         set_property!("media-controls", "yes");
+         set_property!("audio-fallback-to-null", "yes");
+         set_property!("terminal", "yes");
+diff --git a/src/stremio_app/stremio_server/server.rs b/src/stremio_app/stremio_server/server.rs
+index e6dc233..2bc2fff 100644
+--- a/src/stremio_app/stremio_server/server.rs
++++ b/src/stremio_app/stremio_server/server.rs
+@@ -1,5 +1,5 @@
+ use super::process::{ServerEvent, ServerProcess};
+-use crate::stremio_app::constants::STREMIO_SERVER_DEV_MODE;
++use crate::stremio_app::{constants::STREMIO_SERVER_DEV_MODE, stremio_files};
+ use native_windows_gui::{self as nwg, PartialUi};
+ use std::{env, os::windows::process::CommandExt, process::Command, time::Duration};
+ use winapi::um::winbase::CREATE_NO_WINDOW;
+@@ -31,12 +31,15 @@ impl StremioServer {
+ fn server_command() -> Result<Command, String> {
+     super::job::protect_shell()
+         .map_err(|error| format!("Cannot supervise Stremio child processes: {error}"))?;
+-    let mut path = env::current_exe()
+-        .map_err(|error| format!("Cannot locate the Stremio installation: {error}"))?;
+-    path.pop();
+-    let mut command = Command::new(path.join("stremio-runtime.exe"));
++    let stremio = stremio_files::folder().ok_or("Cannot locate the Stremio installation")?;
++    let web_server = env::current_exe()
++        .map_err(|error| format!("Cannot locate the Lumière installation: {error}"))?
++        .with_file_name("web-server.js");
++    let mut command = Command::new(stremio.join("stremio-runtime.exe"));
+     command
+-        .arg(path.join("server.js"))
++        .arg("--require")
++        .arg(web_server)
++        .arg(stremio.join("server.js"))
+         .creation_flags(CREATE_NO_WINDOW);
+     Ok(command)
+ }
+diff --git a/src/stremio_app/systray.rs b/src/stremio_app/systray.rs
+index 8063fac..6194b1b 100644
+--- a/src/stremio_app/systray.rs
++++ b/src/stremio_app/systray.rs
+@@ -7,7 +7,7 @@ pub struct SystemTray {
+     pub embed: nwg::EmbedResource,
+     #[nwg_resource(source_embed: Some(&data.embed), source_embed_str: Some("MAINICON"))]
+     pub tray_icon: nwg::Icon,
+-    #[nwg_control(icon: Some(&data.tray_icon), tip: Some("Stremio"))]
++    #[nwg_control(icon: Some(&data.tray_icon), tip: Some(crate::stremio_app::constants::APP_NAME))]
+     #[nwg_events(OnContextMenu: [Self::show_menu])]
+     pub tray: nwg::TrayNotification,
+     #[nwg_control(popup: true)]
+diff --git a/src/stremio_app/updater.rs b/src/stremio_app/updater.rs
+index 1c3f05c..34373c5 100644
+--- a/src/stremio_app/updater.rs
++++ b/src/stremio_app/updater.rs
+@@ -1,57 +1,66 @@
++//! Updates from the GitHub releases of Lumière: downloads the installer of a newer release and starts it on request.
+ use std::{
+-    fs,
++    env, fs,
++    io::{Read, Write},
+     os::windows::process::CommandExt,
+     path::{Path, PathBuf},
+     process::{self, Command, Stdio},
+-    time::{SystemTime, UNIX_EPOCH},
++    time::{Duration, SystemTime, UNIX_EPOCH},
+ };
+ 
+-use anyhow::{ensure, Context, Result};
++use anyhow::{bail, ensure, Context, Result};
+ use semver::Version;
+-use stremio_updater::{
+-    download_verified_installer, fetch_check_response, fetch_descriptor_bytes,
+-    os_verify::windows::{open_locked_for_verify, verify_windows_pe_handle, RevocationMode},
+-    rehash_open_file, verify_descriptor_bytes, TrustPolicy, VerifiedRelease, VerifyContext,
+-};
++use serde::Deserialize;
++use sha2::{Digest, Sha256};
+ use url::Url;
+ use winapi::um::winbase::CREATE_BREAKAWAY_FROM_JOB;
+ 
+-use super::constants::APP_NAME;
++use super::constants::{SETTINGS_DIR, UPDATE_DOWNLOADS, UPDATE_ENDPOINT, VERSION};
++
++const MAX_INSTALLER_SIZE: u64 = 500 * 1024 * 1024;
++
++#[derive(Deserialize)]
++struct Release {
++    tag_name: String,
++    assets: Vec<Asset>,
++}
++
++#[derive(Clone, Debug, Deserialize)]
++struct Asset {
++    name: String,
++    browser_download_url: String,
++    size: u64,
++    digest: Option<String>,
++}
+ 
+ pub struct Update {
+     pub version: Version,
+     file: PathBuf,
+     staging_dir: PathBuf,
+-    release: VerifiedRelease,
++    sha256: String,
+ }
+ 
+ impl Update {
++    /// The installer waits until this program has ended, and opens the new version.
+     pub fn install(&self) -> Result<()> {
+-        let mut file = open_locked_for_verify(&self.file)?;
+-        rehash_open_file(&mut file, self.release.size, &self.release.sha256)?;
+-        verify_windows_pe_handle(&file, &self.file, RevocationMode::InstallCacheOnly)?;
+-
+-        for entry in fs::read_dir(&self.staging_dir)? {
+-            let entry = entry?;
+-            ensure!(
+-                entry.path() == self.file && entry.file_type()?.is_file(),
+-                "Unexpected entry in update directory"
+-            );
+-        }
++        ensure!(
++            hash_file(&self.file)? == self.sha256,
++            "The installer changed after it was downloaded"
++        );
++        let folder = env::current_exe()?
++            .parent()
++            .context("No installation folder")?
++            .to_path_buf();
+         let installer = Command::new(&self.file)
+             .current_dir(&self.staging_dir)
+-            .args([
+-                "/SILENT",
+-                "/NOCANCEL",
+-                "/FORCECLOSEAPPLICATIONS",
+-                "/MERGETASKS=runapp",
+-            ])
++            .arg("--update")
++            .arg("--folder")
++            .arg(folder)
+             .creation_flags(CREATE_BREAKAWAY_FROM_JOB)
+             .stdin(Stdio::null())
+             .stdout(Stdio::null())
+             .stderr(Stdio::null())
+             .spawn()?;
+-        drop(file);
+         println!("Updater started. (PID {})", installer.id());
+         Ok(())
+     }
+@@ -64,7 +73,7 @@ impl Update {
+ fn updates_dir() -> Result<PathBuf> {
+     let dir = dirs::data_local_dir()
+         .context("Local app data directory is unavailable")?
+-        .join(APP_NAME)
++        .join(SETTINGS_DIR)
+         .join("updates");
+     fs::create_dir_all(&dir)?;
+     ensure!(
+@@ -90,45 +99,150 @@ pub fn cleanup_updates() -> Result<()> {
+     Ok(())
+ }
+ 
+-pub fn autoupdate(endpoint: &Url, release_candidate: bool, force_update: bool) -> Result<Update> {
+-    let policy = TrustPolicy::production();
+-    let product = env!("CARGO_PKG_NAME");
+-    let response = fetch_check_response(endpoint, product, &policy)?;
+-    let descriptor = fetch_descriptor_bytes(&response.version_desc, &policy)?;
+-    let now = SystemTime::now().duration_since(UNIX_EPOCH)?;
+-    let context = VerifyContext {
+-        product: product.into(),
+-        channel: if release_candidate { "rc" } else { "stable" }.into(),
+-        arch: env!("ARCH").into(),
+-        current_version: env!("CARGO_PKG_VERSION").parse()?,
+-        allow_same_version: force_update,
+-        now_unix: now.as_secs() as i64,
++/// Another address is only accepted on this computer, for testing.
++fn is_local(url: &Url) -> bool {
++    matches!(url.host_str(), Some("localhost" | "127.0.0.1"))
++}
++
++fn newer_installer(release: &Release, current: &Version) -> Result<Option<(Version, Asset)>> {
++    let version = Version::parse(release.tag_name.trim_start_matches('v'))?;
++    if version <= *current {
++        return Ok(None);
++    }
++    let name = format!("Lumiere-Setup-{version}.exe");
++    let asset = release
++        .assets
++        .iter()
++        .find(|asset| asset.name == name)
++        .with_context(|| format!("Release {version} has no {name}"))?;
++    Ok(Some((version, asset.clone())))
++}
++
++/// Returns nothing when this version, or the one in `ready`, is the newest.
++pub fn autoupdate(endpoint: Option<&Url>, ready: Option<&Version>) -> Result<Option<Update>> {
++    let endpoint = match endpoint {
++        Some(url) if is_local(url) => url.clone(),
++        Some(url) => bail!("Not an address on this computer: {url}"),
++        None => Url::parse(UPDATE_ENDPOINT)?,
++    };
++    let client = reqwest::blocking::Client::builder()
++        .user_agent("Lumiere")
++        .connect_timeout(Duration::from_secs(20))
++        .timeout(Duration::from_secs(15 * 60))
++        .build()?;
++    let response = client.get(endpoint.clone()).send()?.error_for_status()?;
++    let release: Release = serde_json::from_str(&response.text()?)?;
++    let current = Version::parse(VERSION)?;
++    let Some((version, asset)) = newer_installer(&release, ready.unwrap_or(&current))? else {
++        return Ok(None);
+     };
+-    let release = verify_descriptor_bytes(&descriptor, &context, &policy)?;
+     ensure!(
+-        Version::parse(&response.version)? == release.version,
+-        "Mismatched update versions"
++        is_local(&endpoint) || asset.browser_download_url.starts_with(UPDATE_DOWNLOADS),
++        "Unexpected download address {}",
++        asset.browser_download_url
+     );
++    let sha256 = asset
++        .digest
++        .as_deref()
++        .and_then(|digest| digest.strip_prefix("sha256:"))
++        .context("The release has no checksum")?
++        .to_lowercase();
++    ensure!(asset.size <= MAX_INSTALLER_SIZE, "The installer is too big");
+ 
++    let now = SystemTime::now().duration_since(UNIX_EPOCH)?;
+     let staging_dir = updates_dir()?.join(format!("{}-{}", process::id(), now.as_nanos()));
+     fs::create_dir(&staging_dir)?;
+-    let file = download_and_verify(&release, &staging_dir, &policy)
+-        .inspect_err(|_| remove_staging_dir(&staging_dir))?;
+-    Ok(Update {
+-        version: release.version.clone(),
++    let file = staging_dir.join(&asset.name);
++    if let Err(error) = download(&client, &asset, &sha256, &file) {
++        remove_staging_dir(&staging_dir);
++        return Err(error);
++    }
++    Ok(Some(Update {
++        version,
+         file,
+         staging_dir,
+-        release,
+-    })
++        sha256,
++    }))
++}
++
++fn download(
++    client: &reqwest::blocking::Client,
++    asset: &Asset,
++    sha256: &str,
++    file: &Path,
++) -> Result<()> {
++    let response = client
++        .get(&asset.browser_download_url)
++        .send()?
++        .error_for_status()?;
++    let mut output = fs::File::create(file)?;
++    // One byte more than expected is enough to notice a wrong file.
++    let size = std::io::copy(&mut response.take(asset.size + 1), &mut output)?;
++    output.flush()?;
++    drop(output);
++    ensure!(
++        size == asset.size && hash_file(file)? == sha256,
++        "The download is damaged"
++    );
++    Ok(())
+ }
+ 
+-fn download_and_verify(
+-    release: &VerifiedRelease,
+-    staging_dir: &Path,
+-    policy: &TrustPolicy,
+-) -> Result<PathBuf> {
+-    let dest = download_verified_installer(release, staging_dir, policy, |_, _| {})?;
+-    let file = open_locked_for_verify(&dest)?;
+-    verify_windows_pe_handle(&file, &dest, RevocationMode::BackgroundOnline)?;
+-    Ok(dest)
++fn hash_file(file: &Path) -> Result<String> {
++    let mut hasher = Sha256::new();
++    std::io::copy(&mut fs::File::open(file)?, &mut hasher)?;
++    Ok(hasher
++        .finalize()
++        .iter()
++        .map(|byte| format!("{byte:02x}"))
++        .collect())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn release(tag: &str, asset: &str) -> Release {
++        serde_json::from_value(serde_json::json!({
++            "tag_name": tag,
++            "assets": [
++                { "name": "notes.txt", "browser_download_url": "https://example.com/notes.txt", "size": 1, "digest": null },
++                { "name": asset, "browser_download_url": "https://example.com/setup", "size": 2, "digest": "sha256:00" },
++            ],
++        }))
++        .unwrap()
++    }
++
++    #[test]
++    fn finds_the_installer_of_a_newer_release() {
++        let current = Version::new(1, 9, 0);
++        let (version, asset) =
++            newer_installer(&release("v1.10.0", "Lumiere-Setup-1.10.0.exe"), &current)
++                .unwrap()
++                .unwrap();
++        assert_eq!(version, Version::new(1, 10, 0));
++        assert_eq!(asset.name, "Lumiere-Setup-1.10.0.exe");
++    }
++
++    #[test]
++    fn ignores_the_same_and_older_releases() {
++        let current = Version::new(1, 2, 0);
++        for tag in ["v1.2.0", "v1.1.9"] {
++            assert!(newer_installer(&release(tag, "x"), &current)
++                .unwrap()
++                .is_none());
++        }
++    }
++
++    #[test]
++    fn a_release_without_installer_is_an_error() {
++        let current = Version::new(1, 0, 0);
++        assert!(
++            newer_installer(&release("v2.0.0", "Lumiere-Windows-2.0.0.zip"), &current).is_err()
++        );
++    }
++
++    #[test]
++    fn only_local_addresses_replace_github() {
++        assert!(autoupdate(Some(&Url::parse("https://example.com/").unwrap()), None).is_err());
++    }
+ }
+diff --git a/src/stremio_app/window_settings.rs b/src/stremio_app/window_settings.rs
+index 76179ea..d2f5458 100644
+--- a/src/stremio_app/window_settings.rs
++++ b/src/stremio_app/window_settings.rs
+@@ -106,7 +106,7 @@ fn settings_path() -> PathBuf {
+     env::var_os("APPDATA")
+         .map(PathBuf::from)
+         .unwrap_or_else(env::temp_dir)
+-        .join("Stremio")
++        .join(crate::stremio_app::constants::SETTINGS_DIR)
+         .join(WINDOW_SETTINGS_FILE)
+ }
+ 

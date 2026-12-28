@@ -7,7 +7,11 @@ using Microsoft.Win32;
 static class Installation
 {
     const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Lumiere";
-    public static readonly string[] Files = { "Lumiere.exe", "launch.js", "allow-lumiere.js", "LICENSE.md" };
+    public static readonly string[] Files = { "Lumiere.exe", "Uninstall.exe", "web-server.js", "LICENSE.md", "LICENSE-shell.md" };
+    /** From 1.1.0. */
+    public static readonly string[] OldFiles = { "launch.js", "allow-lumiere.js" };
+    /** The page's data, such as the login. Its name comes from Lumiere.exe. */
+    const string Profile = "Lumiere.exe.WebView2";
 
     public static string DefaultFolder { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Lumiere"); } }
 
@@ -24,7 +28,7 @@ static class Installation
 
     public static void Register(string folder, string version, long bytes)
     {
-        string program = Path.Combine(folder, "Lumiere.exe");
+        string program = Path.Combine(folder, "Lumiere.exe"), uninstaller = Path.Combine(folder, "Uninstall.exe");
         bool update = false;
         using (RegistryKey old = Registry.CurrentUser.OpenSubKey(UninstallKey)) update = old != null;
         // An update doesn't bring back a desktop shortcut that was deleted.
@@ -38,8 +42,8 @@ static class Installation
             key.SetValue("Publisher", "Adefender");
             key.SetValue("URLInfoAbout", "https://github.com/Adefender/Lumiere");
             key.SetValue("InstallLocation", folder);
-            key.SetValue("UninstallString", "\"" + program + "\" --uninstall");
-            key.SetValue("QuietUninstallString", "\"" + program + "\" --uninstall --quiet");
+            key.SetValue("UninstallString", "\"" + uninstaller + "\"");
+            key.SetValue("QuietUninstallString", "\"" + uninstaller + "\" --quiet");
             key.SetValue("EstimatedSize", (int)(bytes / 1024), RegistryValueKind.DWord);
             key.SetValue("NoModify", 1, RegistryValueKind.DWord);
             key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
@@ -64,10 +68,20 @@ static class Installation
     /** Only deletes what was installed; anything else in the folder stays. */
     public static void Remove(string folder)
     {
-        if (!File.Exists(Path.Combine(folder, "launch.js"))) throw new IOException("it isn't in " + folder);
+        if (!File.Exists(Path.Combine(folder, "web-server.js"))) throw new IOException("it isn't in " + folder);
         foreach (string shortcut in Shortcuts) File.Delete(shortcut);
-        if (Directory.Exists(Path.Combine(folder, "web"))) Directory.Delete(Path.Combine(folder, "web"), true);
-        foreach (string file in Files) File.Delete(Path.Combine(folder, file));
+        foreach (string name in new[] { "web", Profile })
+        {
+            string directory = Path.Combine(folder, name);
+            Programs.Retry(() => { if (Directory.Exists(directory)) Directory.Delete(directory, true); });
+        }
+        foreach (string file in Files) Programs.Retry(() => File.Delete(Path.Combine(folder, file)));
+        foreach (string data in new[] { Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) })
+        {
+            // The window's position, and downloaded updates.
+            string directory = Path.Combine(data, "Lumiere");
+            if (Directory.Exists(directory)) Directory.Delete(directory, true);
+        }
         if (Directory.GetFileSystemEntries(folder).Length == 0) Directory.Delete(folder);
         Registry.CurrentUser.DeleteSubKeyTree(UninstallKey, false);
     }

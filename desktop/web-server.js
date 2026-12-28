@@ -1,16 +1,15 @@
-// Opens Lumière in the window of the installed Stremio app for Windows, which provides the player and the
-// streaming server. Run by Lumiere.exe (Launcher.cs) with Stremio's own Node.js (stremio-runtime.exe): serves the
-// "web" folder to this computer only, opens Stremio with it, and ends when Stremio closes.
+// Loaded into Stremio's streaming server by Lumiere.exe (stremio-runtime.exe --require web-server.js server.js):
+// - serves the "web" folder at http://localhost:11480, to this computer only
+// - the streaming server only answers Stremio's own websites; this adds Lumière's address to them, and nothing else
 'use strict';
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { spawn } = require('child_process');
 
 const PORT = 11480;
+const ORIGIN = `http://localhost:${PORT}`;
 const WEB_ROOT = path.join(__dirname, 'web');
-const STREMIO = path.join(path.dirname(process.execPath), 'stremio-shell-ng.exe');
 
 const MIME = {
     '.html': 'text/html; charset=utf-8',
@@ -55,10 +54,27 @@ const createServer = () => http.createServer((req, res) => {
     });
 });
 
-createServer().listen(PORT, '127.0.0.1', () => {
-    // The streaming server inherits this from Stremio, see allow-lumiere.js.
-    const NODE_OPTIONS = `--require "${path.join(__dirname, 'allow-lumiere.js').replace(/\\/g, '/')}"`;
-    spawn(STREMIO, [`--webui-url=http://localhost:${PORT}/`], { stdio: 'ignore', env: { ...process.env, NODE_OPTIONS } })
-        .on('error', () => process.exit(1))
-        .on('exit', () => process.exit(0));
-}).on('error', () => process.exit(1));
+// Before the change below, which is for the streaming server only.
+createServer().on('error', (error) => {
+    console.error(error.code === 'EADDRINUSE' ? `Another program is using port ${PORT}. Close it or restart the computer.` : error);
+    process.exit(1);
+}).listen(PORT, '127.0.0.1');
+
+const emit = http.Server.prototype.emit;
+
+http.Server.prototype.emit = function (event, req, res) {
+    if (event === 'request' && req.headers.origin === ORIGIN) {
+        res.setHeader('Access-Control-Allow-Origin', ORIGIN);
+        res.setHeader('Vary', 'Origin');
+        if (req.method === 'OPTIONS') {
+            res.writeHead(204, {
+                'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+                'Access-Control-Allow-Headers': req.headers['access-control-request-headers'] || 'Range',
+                'Access-Control-Max-Age': '1728000',
+            });
+            res.end();
+            return true;
+        }
+    }
+    return emit.apply(this, arguments);
+};

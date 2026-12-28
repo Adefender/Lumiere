@@ -1,6 +1,7 @@
 /node_modules
 /build
 /build-desktop
+/build-shell
 /yarn.lock
 /npm-debug.log
 .DS_Store

@@ -1,10 +1,11 @@
 // Makes the Windows installer from the production build: node desktop/pack.js <version> [build folder] [output folder]
-// Runs on Windows, with the C# compiler that is part of it.
+// Runs on Windows, with the C# compiler that is part of it. shell/build.js makes Lumiere.exe first.
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const buildShell = require('./shell/build');
 
 const root = path.dirname(__dirname);
 const version = process.argv[2];
@@ -20,7 +21,10 @@ if (!fs.existsSync(path.join(build, 'index.html'))) throw new Error(`No build in
 if (fs.existsSync(out) && fs.readdirSync(out).length > 0) throw new Error(`${out} isn't empty`);
 
 fs.cpSync(build, path.join(files, 'web'), { recursive: true, filter: (file) => !file.endsWith('.map') });
-for (const file of ['launch.js', 'allow-lumiere.js']) fs.copyFileSync(path.join(__dirname, file), path.join(files, file));
+fs.copyFileSync(path.join(__dirname, 'web-server.js'), path.join(files, 'web-server.js'));
+const shell = buildShell(version);
+fs.copyFileSync(shell.program, path.join(files, 'Lumiere.exe'));
+fs.copyFileSync(shell.license, path.join(files, 'LICENSE-shell.md'));
 fs.copyFileSync(path.join(root, 'LICENSE.md'), path.join(files, 'LICENSE.md'));
 
 const info = path.join(out, 'Info.cs');
@@ -37,7 +41,7 @@ const compile = (target, sources, ...options) => execFileSync(CSC, [
     ...options, info, ...['Common.cs', 'Installation.cs', ...sources].map((file) => path.join(__dirname, file)),
 ], { stdio: 'inherit' });
 
-compile(path.join(files, 'Lumiere.exe'), ['Launcher.cs']);
+compile(path.join(files, 'Uninstall.exe'), ['Uninstall.cs']);
 // Windows' own tar writes zip files with ordinary paths.
 execFileSync(path.join(process.env.WINDIR, 'System32', 'tar.exe'), ['-a', '-c', '-f', zip, '-C', files, ...fs.readdirSync(files)]);
 compile(setup, ['Setup.cs'], `/resource:${zip},files.zip`, '/reference:System.IO.Compression.dll', '/reference:System.IO.Compression.FileSystem.dll');

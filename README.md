@@ -20,12 +20,12 @@ There is a matching app for Android TV: [Lumière for Android TV](https://github
 
 ## 💻 Install on Windows
 
-1. Install [Stremio](https://www.stremio.com/downloads). Lumière uses its window, player and streaming server, and changes nothing in it.
+1. Install [Stremio](https://www.stremio.com/downloads). Lumière uses its player and streaming server, and changes nothing in it.
 2. Download `Lumiere-Setup-….exe` from the [latest release](https://github.com/Adefender/Lumiere/releases/latest) and open it. It installs for your Windows user, without administrator rights.
 3. Open Lumière from the Start menu or the desktop and log in with your Stremio account.
 
-The installer isn't signed, so Windows may warn about it: choose *More info*, then *Run anyway*. The window's title still says Stremio.
-Opening Stremio as usual gives you normal Stremio. To update, open the installer of the new release. To remove Lumière, use Windows' *Installed apps*.
+The installer isn't signed, so Windows may warn about it: choose *More info*, then *Run anyway*.
+Both apps can be open at the same time. Lumière offers new versions by itself, or with *Check for updates* in Settings → Help and about. To remove it, use Windows' *Installed apps*.
 
 ## 🛠 How it works
 
@@ -73,11 +73,17 @@ pnpm run build
 node desktop/pack.js 1.1.0      # build-desktop/Lumiere-Setup-1.1.0.exe
 ```
 
-This runs on Windows and uses the C# compiler that comes with it. `Setup.cs` is the installer, `Launcher.cs` is `Lumiere.exe`.
-`desktop/launch.js` serves the build at `http://localhost:11480` to this computer only and opens Stremio with it.
-Stremio's streaming server only answers Stremio's own websites, so `desktop/allow-lumiere.js` adds that one address.
+This runs on Windows and needs git and [Rust](https://rustup.rs) with Microsoft's C++ build tools. In `desktop`:
+
+- `shell/build.js` makes `Lumiere.exe`: Stremio's own window program, [stremio-shell-ng](https://github.com/Stremio/stremio-shell-ng) (GPL-3.0),
+  with `shell/lumiere.patch` for the name, icon, settings and updates. It loads the player from the installed Stremio.
+- `web-server.js` is loaded into Stremio's streaming server. It serves the build at `http://localhost:11480` to this computer only and
+  allows that address, as the server only answers Stremio's own websites.
+- `Setup.cs` is the installer and `Uninstall.cs` removes it again, built with the C# compiler that comes with Windows.
+
+The app looks for updates in the latest GitHub release: tag `v<version>` with the file `Lumiere-Setup-<version>.exe`.
 
 ## 📄 License
 
-GPL-2.0, see [LICENSE](/LICENSE.md). Stremio Web is copyright © 2017-2026 Smart Code OOD. Changes from it are in this repo's history.
+GPL-2.0, see [LICENSE](/LICENSE.md). `desktop/shell/lumiere.patch` is GPL-3.0, like the program it changes. Stremio Web is copyright © 2017-2026 Smart Code OOD. Changes from it are in this repo's history.
 Stremio is a trademark of its owner.
