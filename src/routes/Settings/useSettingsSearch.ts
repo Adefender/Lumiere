@@ -109,6 +109,7 @@ const useSettingsSearch = (query: string, groups: SettingsGroup[], profile: Prof
                 ...(discord.available ? [row(PAGES.INTEGRATIONS, 'discord', t('SETTINGS_DISCORD'), 'rich presence rpc')] : []),
             ],
             [PAGES.DEVICE]: [
+                ...(shell.capabilities.episodeAlerts ? [row(PAGES.DEVICE, 'episodeAlerts', 'New episodes of shows in your library', 'notifications alerts')] : []),
                 row(PAGES.DEVICE, 'surround', t('SETTINGS_SURROUND_SOUND'), 'audio 5.1'),
                 ...(shell.active && shell.capabilities.audioPassthrough ? [row(PAGES.DEVICE, 'passthrough', t('SETTINGS_AUDIO_PASSTHROUGH'), 'audio spdif dolby dts truehd receiver')] : []),
                 ...(shell.active ? [row(PAGES.DEVICE, 'hwdec', t('SETTINGS_HWDEC'), 'gpu hwdec')] : []),

@@ -11,6 +11,7 @@ const { useCore } = require('stremio/core');
 const { Routes, useGoBack } = require('stremio-router');
 const { Chromecast, ServicesProvider, GamepadProvider } = require('stremio/services');
 const { useSettingsSync } = require('stremio/common/settingsSync');
+const { useFollowedShowsReport } = require('stremio/common/useEpisodeAlerts');
 const { FullscreenProvider, ToastProvider, TooltipProvider, ShortcutsProvider, DiscordProvider, CONSTANTS, useBinaryState, useProfile, withCoreSuspender, usePlatform } = require('stremio/common');
 const SearchParamsHandler = require('./SearchParamsHandler');
 const DeepLinkHandler = require('./DeepLinkHandler');
@@ -49,6 +50,7 @@ const App = () => {
     const core = useCore();
     const profile = useProfile();
     useSettingsSync(profile.auth?.key ?? null, profile.auth?.user?._id ?? null);
+    useFollowedShowsReport(profile.auth?.user?._id ?? null);
     const changeInterfaceScale = useInterfaceScale(profile);
     const { i18n } = useTranslation();
     const { shell } = usePlatform();

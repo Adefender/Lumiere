@@ -3,6 +3,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePlatform } from 'stremio/common';
+import useEpisodeAlerts from 'stremio/common/useEpisodeAlerts';
 import { MultiselectMenu, Toggle } from 'stremio/components';
 import { Group, Row } from '../components';
 import useDeviceOptions from './useDeviceOptions';
@@ -16,6 +17,7 @@ const Device = ({ profile }: Props) => {
     const { t } = useTranslation();
     const platform = usePlatform();
     const { shell } = platform;
+    const [episodeAlerts, toggleEpisodeAlerts] = useEpisodeAlerts();
 
     const {
         surroundSoundToggle,
@@ -31,6 +33,14 @@ const Device = ({ profile }: Props) => {
 
     return (
         <React.Fragment>
+            {
+                episodeAlerts !== null &&
+                    <Group title={'Notifications'}>
+                        <Row rowId={'episodeAlerts'} label={'New episodes of shows in your library'}>
+                            <Toggle aria-label={'New episodes of shows in your library'} checked={episodeAlerts} onClick={toggleEpisodeAlerts} />
+                        </Row>
+                    </Group>
+            }
             <Group title={t('PLAYBACK')}>
                 <Row rowId={'surround'} label={t('SETTINGS_SURROUND_SOUND')}>
                     <Toggle aria-label={t('SETTINGS_SURROUND_SOUND')} {...surroundSoundToggle} />

@@ -36,7 +36,7 @@ type ShellMessage = {
     data: string;
 };
 
-const send = (method: string, ...args: (string | number | object)[]) => {
+const send = (method: string, ...args: (string | number | boolean | object)[]) => {
     try {
         IPC?.postMessage(JSON.stringify({
             id: 0,
@@ -66,6 +66,7 @@ const useShell = (): Shell => {
         audioPassthrough: false,
         pictureInPicture: false,
         appUpdates: false,
+        episodeAlerts: false,
     });
 
     useEffect(() => {
@@ -129,6 +130,7 @@ const useShell = (): Shell => {
                         audioPassthrough: shellProperties.audioPassthrough === 'true',
                         pictureInPicture: shellProperties.pictureInPicture === 'true',
                         appUpdates: shellProperties.appUpdates === 'true',
+                        episodeAlerts: shellProperties.episodeAlerts === 'true',
                     });
                 }
 

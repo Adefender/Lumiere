@@ -18,7 +18,7 @@ interface Shell {
     state: ShellState,
     on: (name: string, listener: (arg: any) => void) => void;
     off: (name: string, listener: (arg: any) => void) => void;
-    send: (method: string, ...args: (string | number | object)[]) => void;
+    send: (method: string, ...args: (string | number | boolean | object)[]) => void;
 }
 
 type ShellCapabilities = {
@@ -31,6 +31,8 @@ type ShellCapabilities = {
     pictureInPicture: boolean;
     // The app updates itself and can be asked to look for a new version.
     appUpdates: boolean;
+    // The app announces new episodes of the shows it is told about.
+    episodeAlerts: boolean;
 };
 
 type ShellState = {

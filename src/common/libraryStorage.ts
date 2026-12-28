@@ -17,6 +17,8 @@ export type StoredLibraryItem = {
         flaggedWatched?: number,
         timeOffset?: number,
         video_id?: string | null,
+        lastWatched?: string | null,
+        noNotif?: boolean,
     },
 };
 
