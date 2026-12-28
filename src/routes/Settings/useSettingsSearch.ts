@@ -155,7 +155,7 @@ const useSettingsSearch = (query: string, groups: SettingsGroup[], profile: Prof
             [PAGES.HELP]: [
                 { terms: [t('SETTINGS_GROUP_HELP')], label: t('SETTINGS_GROUP_HELP'), page: PAGES.HELP },
                 { terms: [t('SETTINGS_SUPPORT')], label: t('SETTINGS_SUPPORT'), page: PAGES.HELP },
-                { terms: [`${t('ABOUT_STREMIO')} version build`], label: t('ABOUT_STREMIO'), page: PAGES.HELP, row: 'vApp' },
+                { terms: ['About Lumière version build'], label: 'About Lumière', page: PAGES.HELP, row: 'vApp' },
                 row(PAGES.HELP, 'vApp', t('SETTINGS_APP_VERSION')),
                 row(PAGES.HELP, 'vBuild', t('SETTINGS_BUILD_VERSION')),
                 ...(serverSettings?.serverVersion ? [row(PAGES.HELP, 'vServer', t('SETTINGS_SERVER_VERSION'))] : []),

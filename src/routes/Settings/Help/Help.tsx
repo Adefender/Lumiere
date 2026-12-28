@@ -42,7 +42,7 @@ const Help = ({ streamingServer }: Props) => {
             <Group title={t('SETTINGS_GROUP_HELP')}>
                 <LinkRow label={t('SETTINGS_SUPPORT')} href={'https://stremio.zendesk.com/hc/en-us'} />
             </Group>
-            <Group title={t('ABOUT_STREMIO')}>
+            <Group title={'About Lumière'}>
                 {
                     versions.map(({ id, label, value, display }) => (
                         <Row key={id} rowId={id} label={label} variant={'thin'}>

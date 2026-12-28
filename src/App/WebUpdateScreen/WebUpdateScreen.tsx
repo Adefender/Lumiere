@@ -37,7 +37,7 @@ const WebUpdateScreen = () => {
                     alt={''}
                 />
                 <div className={styles['title']}>
-                    {t('UPDATER_TITLE')}
+                    {'A new version of Lumière is available'}
                 </div>
                 <div className={styles['progress']} aria-hidden={true}>
                     <div className={styles['progress-value']} />
@@ -50,7 +50,7 @@ const WebUpdateScreen = () => {
         <UpdateBanner
             className={styles['web-update-banner']}
             visible={promptVisible}
-            label={t('UPDATER_TITLE')}
+            label={'A new version of Lumière is available'}
             actionLabel={t('RELOAD_UI')}
             closeLabel={t('BUTTON_CLOSE')}
             onAction={applyUpdate}
