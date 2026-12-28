@@ -97,6 +97,7 @@ const useSettingsSearch = (query: string, groups: SettingsGroup[], profile: Prof
                 row(PAGES.PLAYER, 'loadingStats', t('SETTINGS_PLAYER_SHOW_LOADING_STATISTICS'), 'peers speed torrent buffering'),
                 row(PAGES.PLAYER, 'auto', t('AUTO_PLAY'), 'binge'),
                 row(PAGES.PLAYER, 'popup', t('SETTINGS_NEXT_VIDEO_POPUP_DURATION'), 'binge'),
+                row(PAGES.PLAYER, 'skipSources', 'Skip intros and endings', 'intro outro opening ending recap introdb aniskip automatic'),
                 ...(canConfigurePlayerLandscapeLock(platform, profile.settings) ? [
                     row(PAGES.PLAYER, 'landscape', t('SETTINGS_PLAYER_LANDSCAPE_LOCK'), 'orientation rotation fullscreen'),
                 ] : []),

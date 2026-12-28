@@ -24,6 +24,7 @@ export const SYNCED_KEYS = [
     'betterstremio.calendarTab',
     'betterstremio.librarySort',
     'betterstremio.libraryFilter',
+    'betterstremio.skip',
 ];
 
 export const SETTINGS_SYNCED_EVENT = 'betterstremio:settings-synced';

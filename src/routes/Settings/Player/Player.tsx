@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ColorInput, MultiselectMenu, Toggle } from 'stremio/components';
+import { SKIP_ORDERS, type SkipOrder } from 'stremio/common/skipTimes';
+import useSkipSettings from 'stremio/common/useSkipSettings';
 import { Group, Row } from '../components';
 import SubtitlesPreview from './SubtitlesPreview';
 import usePlayerOptions from './usePlayerOptions';
@@ -11,6 +13,12 @@ type Props = {
 
 const Player = ({ profile }: Props) => {
     const { t } = useTranslation();
+    const [skip, updateSkip] = useSkipSettings();
+    const skipSourcesSelect = useMemo(() => ({
+        options: Object.entries(SKIP_ORDERS).map(([value, { label }]) => ({ value, label })),
+        value: skip.order,
+        onSelect: (order: SkipOrder) => updateSkip({ order }),
+    }), [skip.order, updateSkip]);
 
     const {
         canLockLandscape,
@@ -100,6 +108,16 @@ const Player = ({ profile }: Props) => {
                 <Row rowId={'popup'} label={t('SETTINGS_NEXT_VIDEO_POPUP_DURATION')} control={'wide'}>
                     <MultiselectMenu className={'multiselect'} portal={true} {...nextVideoPopupDurationSelect} />
                 </Row>
+            </Group>
+            <Group title={'Skip intros and endings'}>
+                <Row rowId={'skipSources'} label={'Where the times come from'} control={'wide'}>
+                    <MultiselectMenu className={'multiselect'} portal={true} {...skipSourcesSelect} />
+                </Row>
+                {skip.order !== 'OFF' &&
+                    <Row rowId={'skipAutomatic'} label={'Skip recaps and intros by itself'}>
+                        <Toggle aria-label={'Skip recaps and intros by itself'} checked={skip.automatic} onClick={() => updateSkip({ automatic: !skip.automatic })} />
+                    </Row>
+                }
             </Group>
             <Group title={t('SETTINGS_SECTION_ADVANCED')}>
                 {canLockLandscape &&
