@@ -14,6 +14,7 @@ There is a matching app for Android TV: [Lumière for Android TV](https://github
 - **Home**: move, rename and hide rows, choose each row's layout, card size and shape, and Continue Watching in the Spotlight
 - **Calendar**: Month, Week and Countdowns, with all the shows in your library
 - **Library**: more ways to sort and filter, remembered between visits
+- **Skip Intro**: also recaps and endings, with times from [IntroDB](https://introdb.app) and [AniSkip](https://api.aniskip.com) (Settings → Player)
 - **Shows you watch are added to your Library**
 - **Sync**: these settings follow your Stremio account to your other devices running Lumière
 
