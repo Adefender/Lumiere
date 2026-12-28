@@ -54,3 +54,33 @@
         }
     }
 }
+
+@media @pill-nav {
+    .vertical-nav-bar-container {
+        flex-direction: row;
+        gap: 0.25rem;
+        width: fit-content;
+        max-width: calc(100% - 2rem);
+        height: 4rem;
+        margin: 0 auto;
+        padding: 0 0.5rem;
+        border-radius: 4rem;
+        background-color: color-mix(in srgb, var(--modal-background-color) 88%, transparent);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground-color-primary) 12%, transparent), 0 0.5rem 2rem rgba(0, 0, 0, 0.4);
+        overflow: hidden;
+
+        .nav-tab-button {
+            flex: none;
+            width: 4.25rem;
+            height: 3.25rem;
+            min-height: 0;
+            border-radius: 3.25rem;
+
+            &:last-child {
+                display: flex;
+            }
+        }
+    }
+}

@@ -2,20 +2,21 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCore } from 'stremio/core';
 import { CONSTANTS, languageNames, useLanguageSorting, usePlatform } from 'stremio/common';
+import { fullLabel } from 'stremio/common/languages';
 import { canConfigurePlayerLandscapeLock } from 'stremio/common/playerLandscapeOrientation';
 
 const LANGUAGES_NAMES: Record<string, string> = languageNames;
 const SUBTITLES_OFFSETS = Array.from({ length: 21 }, (_, i) => i * 5);
 
 const usePlayerOptions = (profile: Profile) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const core = useCore();
     const platform = usePlatform();
 
     const languageOptions = useMemo(() => Object.keys(LANGUAGES_NAMES).map((code) => ({
         value: code,
-        label: LANGUAGES_NAMES[code]
-    })), []);
+        label: fullLabel(code, LANGUAGES_NAMES[code])
+    })), [i18n.language]);
 
     const { sortedOptions: sortedLanguageOptions } = useLanguageSorting(languageOptions);
 

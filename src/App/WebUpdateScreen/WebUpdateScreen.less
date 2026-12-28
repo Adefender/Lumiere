@@ -15,6 +15,10 @@
         bottom: calc(var(--vertical-nav-bar-size) + var(--safe-area-inset-bottom) + 0.5rem);
         left: calc(var(--safe-area-inset-left) + 0.5rem);
     }
+
+    @media @pill-nav {
+        bottom: calc(var(--floating-nav-clearance, 0rem) + var(--safe-area-inset-bottom));
+    }
 }
 
 .web-update-screen {

@@ -32,6 +32,11 @@
 @mobile: ~"only screen and (max-width: @{xxsmall})";
 @phone: ~"only screen and (max-width: @{minimum})";
 
+// Unfolded foldables and small tablets: the main tabs are a floating pill at the bottom, not a sidebar.
+@pill-nav-min: (@minimum + 1px);
+@pill-nav-min-height: (@phone-landscape-size + 1px);
+@pill-nav: ~"only screen and (min-width: @{pill-nav-min}) and (max-width: @{xxsmall}) and (min-height: @{pill-nav-min-height}), only screen and (min-width: @{desktop-min}) and (max-width: @{xsmall}) and (min-height: @{pill-nav-min-height}) and (pointer: coarse)";
+
 
 :export {
     minimum: @minimum;

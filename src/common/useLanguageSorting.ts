@@ -13,12 +13,12 @@ const useLanguageSorting = (options: MultiselectMenuOption[]) => {
     }, []);
 
     const isLanguageDropdown = useMemo(() => {
-        return options?.some((opt) => interfaceLanguages.some((l) => l.name === opt.label));
+        return options?.some((opt) => interfaceLanguages.some((l) => l.codes.includes(`${opt.value}`)));
     }, [options]);
 
     const sortedOptions = useMemo(() => {
         const matchingIndex = options.findIndex((opt) => {
-            const lang = interfaceLanguages.find((l) => l.name === opt.label);
+            const lang = interfaceLanguages.find((l) => l.codes.includes(`${opt.value}`));
             return userLangCode.some((code) => lang?.codes.includes(code));
         });
 

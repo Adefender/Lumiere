@@ -4,6 +4,7 @@ import themes, { getActiveSeasonalTheme, listThemes } from 'stremio/themes';
 import useNow from 'stremio/common/useNow';
 import { useCore } from 'stremio/core';
 import { interfaceLanguages, useLanguageSorting } from 'stremio/common';
+import { fullLabel } from 'stremio/common/languages';
 import { INTERFACE_SCALES } from 'stremio/common/CONSTANTS';
 import { normalizeInterfaceScale } from 'stremio/common/interfaceScale';
 
@@ -11,14 +12,15 @@ const AUTOMATIC_THEME = 'default';
 
 const useInterfaceOptions = (profile: Profile) => {
     const core = useCore();
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const interfaceLanguageOptions = useMemo(() =>
         interfaceLanguages.map(({ name, codes }) => ({
             value: codes[0],
-            label: name,
+            // Portuguese and Chinese are listed once per region.
+            label: fullLabel(/^(pt|zh)-/.test(codes[0]) ? codes[0] : codes[1], name),
         })),
-    []);
+    [i18n.language]);
 
     const { sortedOptions } = useLanguageSorting(interfaceLanguageOptions);
 

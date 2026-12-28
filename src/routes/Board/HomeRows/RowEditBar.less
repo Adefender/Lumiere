@@ -1,5 +1,7 @@
 // Copyright (C) 2017-2026 Smart code 203358507
 
+@import (reference) '~stremio/common/screen-sizes.less';
+
 .row-edit-bar {
     display: flex;
     flex-direction: row;
@@ -109,6 +111,21 @@
         .menu {
             min-width: 10rem;
             background-color: var(--surface-background-color);
+        }
+    }
+}
+
+// The buttons stay next to the title and the menus get a line of their own.
+@media @mobile {
+    .row-edit-bar {
+        .title-input, .title {
+            flex: 1 1 6rem;
+            min-width: 6rem;
+        }
+
+        .layout-controls {
+            order: 1;
+            flex: 1 0 100%;
         }
     }
 }

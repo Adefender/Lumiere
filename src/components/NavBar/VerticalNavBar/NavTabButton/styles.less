@@ -100,3 +100,25 @@
         }
     }
 }
+
+@media @pill-nav {
+    .nav-tab-button-container {
+        &:global(.selected) {
+            background-color: color-mix(in srgb, var(--accent-background-color) 18%, transparent);
+        }
+
+        .icon, .logo {
+            width: 1.9rem;
+            height: 1.9rem;
+            margin-bottom: 0;
+        }
+
+        .icon {
+            opacity: 0.6;
+        }
+
+        .label {
+            display: none;
+        }
+    }
+}

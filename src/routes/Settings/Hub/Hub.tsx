@@ -4,6 +4,7 @@ import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import Icon from '@stremio/stremio-icons/react';
 import { interfaceLanguages, languageNames, usePlatform } from 'stremio/common';
+import { translatedName } from 'stremio/common/languages';
 import { Button } from 'stremio/components';
 import { useProfiles } from 'stremio/common/useProfiles';
 import { SearchField } from '../components';
@@ -35,7 +36,7 @@ const Hub = ({ groups, profile, streamingServer, query, results, onQueryChange, 
         const { settings } = profile;
         const interfaceLanguage = interfaceLanguages.find(({ codes }: { codes: string[] }) => codes.includes(settings.interfaceLanguage));
         const subtitlesLanguage = settings.subtitlesLanguage !== null ?
-            LANGUAGES_NAMES[settings.subtitlesLanguage] ?? settings.subtitlesLanguage
+            translatedName(settings.subtitlesLanguage) ?? LANGUAGES_NAMES[settings.subtitlesLanguage] ?? settings.subtitlesLanguage
             :
             t('NONE');
 
