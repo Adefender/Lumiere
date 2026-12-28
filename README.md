@@ -21,12 +21,11 @@ There is a matching app for Android TV: [Lumière for Android TV](https://github
 ## 💻 Install on Windows
 
 1. Install [Stremio](https://www.stremio.com/downloads). Lumière uses its window, player and streaming server, and changes nothing in it.
-2. Download the zip from the [latest release](https://github.com/Adefender/Lumiere/releases/latest) and extract all of it to a folder you keep.
-3. Close Stremio, also its icon next to the clock.
-4. Double-click `Lumiere.cmd` and log in with your Stremio account.
+2. Download `Lumiere-Setup-….exe` from the [latest release](https://github.com/Adefender/Lumiere/releases/latest) and open it. It installs for your Windows user, without administrator rights.
+3. Open Lumière from the Start menu or the desktop and log in with your Stremio account.
 
-Windows may warn about a file from the internet: choose *More info*, then *Run anyway*. The window's title still says Stremio.
-Opening Stremio as usual gives you normal Stremio. To update, replace the folder with the one from the new release.
+The installer isn't signed, so Windows may warn about it: choose *More info*, then *Run anyway*. The window's title still says Stremio.
+Opening Stremio as usual gives you normal Stremio. To update, open the installer of the new release. To remove Lumière, use Windows' *Installed apps*.
 
 ## 🛠 How it works
 
@@ -71,9 +70,10 @@ docker run -p 8080:8080 lumiere
 
 ```bash
 pnpm run build
-node desktop/pack.js      # build-desktop/Lumiere: the build and the launcher, ready to zip
+node desktop/pack.js 1.1.0      # build-desktop/Lumiere-Setup-1.1.0.exe
 ```
 
+This runs on Windows and uses the C# compiler that comes with it. `Setup.cs` is the installer, `Launcher.cs` is `Lumiere.exe`.
 `desktop/launch.js` serves the build at `http://localhost:11480` to this computer only and opens Stremio with it.
 Stremio's streaming server only answers Stremio's own websites, so `desktop/allow-lumiere.js` adds that one address.
 
