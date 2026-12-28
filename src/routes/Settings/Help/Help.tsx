@@ -51,6 +51,10 @@ const Help = ({ streamingServer }: Props) => {
                     ))
                 }
                 <Row rowId={'copyDetails'} variant={'end'}>
+                    {
+                        shell.capabilities.appUpdates &&
+                            <RowButton label={'Check for updates'} icon={'reset'} onClick={() => shell.send('check-for-updates')} />
+                    }
                     <RowButton label={t('SETTINGS_COPY_DETAILS')} onClick={onCopyDetails} />
                 </Row>
             </Group>

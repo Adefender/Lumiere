@@ -20,7 +20,7 @@ export type RowConfig = {
 
 // Everything the home screen keeps on this device. When the account has the core's
 // content settings, catalog order, visibility and titles live there (synced) instead,
-// and `catalogs` is not used.
+// and `catalogs` is only used for rows the core can't keep them for (see useHomeRows).
 // What Spotlight shows: Stremio's add-on catalogs, or your Continue Watching.
 export type SpotlightSource = 'catalogs' | 'continue-watching';
 

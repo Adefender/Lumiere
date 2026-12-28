@@ -159,6 +159,7 @@ const useSettingsSearch = (query: string, groups: SettingsGroup[], profile: Prof
                 ...(serverSettings?.serverVersion ? [row(PAGES.HELP, 'vServer', t('SETTINGS_SERVER_VERSION'))] : []),
                 ...(typeof shell.state.version === 'string' ? [row(PAGES.HELP, 'vShell', t('SETTINGS_SHELL_VERSION'))] : []),
                 row(PAGES.HELP, 'copyDetails', t('SETTINGS_COPY_DETAILS')),
+                ...(shell.capabilities.appUpdates ? [row(PAGES.HELP, 'copyDetails', 'Check for updates')] : []),
                 { terms: [t('SETTINGS_GROUP_LEGAL')], label: t('SETTINGS_GROUP_LEGAL'), page: PAGES.HELP },
                 { terms: [t('TERMS_OF_SERVICE')], label: t('TERMS_OF_SERVICE'), page: PAGES.HELP },
                 { terms: [t('PRIVACY_POLICY')], label: t('PRIVACY_POLICY'), page: PAGES.HELP },

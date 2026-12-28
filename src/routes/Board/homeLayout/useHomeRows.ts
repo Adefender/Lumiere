@@ -50,7 +50,23 @@ const mapCtx = (ctx: Ctx) => ({ contentSettings: ctx.contentSettings ?? [] });
 
 const catalogFallbackKey = (catalog: CatalogWithExtra) => `catalog:${catalog.addon.manifest.id}:${catalog.type}:${catalog.id}`;
 
-const sameCatalog = (setting: ContentSetting, catalog: CatalogWithExtra) => (
+// Board catalogs only name their add-on; its address is part of their link.
+const transportUrlOf = (catalog: CatalogWithExtra): string | null => {
+    const url = catalog.deepLinks.discover?.match(/\/discover\/([^/]+)\//)?.[1];
+    try {
+        return url ? decodeURIComponent(url) : null;
+    } catch {
+        return null;
+    }
+};
+
+// The core joins the parts of a content setting's key with "|" and splits it there again, so it can't find (or
+// restore) the settings of catalogs with "|" in their address, as Torrentio's have. Lumière keeps the title,
+// visibility and place of those rows in the home layout. The TV app does the same.
+const coreLosesKey = (key: string) => key.split('|').length > 4;
+
+const sameCatalog = (setting: ContentSetting, catalog: CatalogWithExtra, transportUrl: string | null) => (
+    (transportUrl === null || setting.addon.transportUrl === transportUrl) &&
     setting.addon.manifest.id === catalog.addon.manifest.id &&
     setting.catalog.id === catalog.id &&
     setting.catalog.type === catalog.type
@@ -110,18 +126,24 @@ const useHomeRows = ({ catalogs, availableBuiltins, builtinTitles, catalogLabel 
     const rows = useMemo(() => {
         // Catalog rows start in the core's order (which already applies synced
         // positions), with hidden synced catalogs slotted in by their position.
+        const lostKeys = new Set<string>();
         const visible: CatalogRow[] = catalogs.map((catalog, catalogIndex) => {
-            const setting = boardSettings.find((setting) => sameCatalog(setting, catalog)) ?? null;
-            const key = setting?.key ?? catalogFallbackKey(catalog);
-            const local = setting === null ? layoutState.catalogs[key] : undefined;
+            const transportUrl = transportUrlOf(catalog);
+            const coreKey = `Board|${transportUrl}|${catalog.type}|${catalog.id}`;
+            const lost = boardSettings.length > 0 && coreLosesKey(coreKey);
+            const setting = boardSettings.find((setting) => sameCatalog(setting, catalog, transportUrl)) ?? null;
+            const key = lost ? coreKey : setting?.key ?? catalogFallbackKey(catalog);
+            const synced = setting !== null && !lost;
+            const local = synced ? undefined : layoutState.catalogs[key];
+            if (lost) lostKeys.add(key);
             return {
                 kind: 'catalog',
                 key,
-                contentKey: setting?.key ?? null,
+                contentKey: synced ? setting.key : null,
                 catalog,
                 catalogIndex,
                 hidden: local?.hidden === true,
-                customTitle: setting !== null ? setting.title : local?.title ?? null,
+                customTitle: synced ? setting.title : local?.title ?? null,
                 defaultTitle: catalogLabel(catalog.addon, catalog),
                 layout: layoutFor(key),
             };
@@ -162,13 +184,15 @@ const useHomeRows = ({ catalogs, availableBuiltins, builtinTitles, catalogLabel 
                 };
             });
 
+        // Rows the core can't move are placed like built-in ones, once they were moved.
+        const placed = catalogRows.map(({ key }) => key).filter((key) => lostKeys.has(key) && layoutState.order.includes(key));
         const defaultOrder = placeBuiltins(
-            catalogRows.map(({ key }) => key),
-            builtinRows.map(({ key }) => key),
+            catalogRows.map(({ key }) => key).filter((key) => !placed.includes(key)),
+            [...builtinRows.map(({ key }) => key), ...placed],
             layoutState.order,
         );
         // Without synced content settings, the saved order decides for catalogs too.
-        const localOrder = catalogRows.some((row) => row.contentKey === null);
+        const localOrder = catalogRows.some((row) => row.contentKey === null && !lostKeys.has(row.key));
         const order = localOrder ? applySavedOrder(defaultOrder, layoutState.order) : defaultOrder;
         const byKey = new Map<string, HomeRow>();
         catalogRows.forEach((row) => byKey.set(row.key, row));

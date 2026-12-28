@@ -65,6 +65,7 @@ const useShell = (): Shell => {
         mpvConfig: false,
         audioPassthrough: false,
         pictureInPicture: false,
+        appUpdates: false,
     });
 
     useEffect(() => {
@@ -127,6 +128,7 @@ const useShell = (): Shell => {
                         mpvConfig: shellProperties.mpvConfig !== undefined,
                         audioPassthrough: shellProperties.audioPassthrough === 'true',
                         pictureInPicture: shellProperties.pictureInPicture === 'true',
+                        appUpdates: shellProperties.appUpdates === 'true',
                     });
                 }
 

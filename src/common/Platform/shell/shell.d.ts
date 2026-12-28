@@ -29,6 +29,8 @@ type ShellCapabilities = {
     mpvConfig: boolean;
     audioPassthrough: boolean;
     pictureInPicture: boolean;
+    // The app updates itself and can be asked to look for a new version.
+    appUpdates: boolean;
 };
 
 type ShellState = {
