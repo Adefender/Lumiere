@@ -6,6 +6,7 @@ import classnames from 'classnames';
 import Icon from '@stremio/stremio-icons/react';
 import Button from 'stremio/components/Button';
 import Logo from 'stremio/components/Logo';
+import MalProgressBadge from 'stremio/components/MalProgressBadge';
 import useTranslate from 'stremio/common/useTranslate';
 import getMetaDetailsHref from 'stremio/common/getMetaDetailsHref';
 import getReleaseYear from 'stremio/common/getReleaseYear';
@@ -108,6 +109,7 @@ const FeaturedRow = ({ className, title, catalog, itemComponent, notifications, 
                             :
                             null
                     }
+                    <MalProgressBadge href={detailsHref} name={hero.name} poster={heroItem?.poster} />
                     {
                         typeof hero.description === 'string' && hero.description.length > 0 ?
                             <p className={styles['description']}>{hero.description}</p>

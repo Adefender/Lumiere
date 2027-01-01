@@ -13,6 +13,7 @@ const { default: Button } = require('stremio/components/Button');
 const { default: Image } = require('stremio/components/Image');
 const Multiselect = require('stremio/components/Multiselect');
 const { default: WatchedBadge } = require('stremio/components/WatchedBadge');
+const { default: MalProgressBadge } = require('stremio/components/MalProgressBadge');
 const { default: DownloadedBadge } = require('stremio/components/DownloadedBadge');
 const useBinaryState = require('stremio/common/useBinaryState');
 const { default: getMetaDetailsHref } = require('stremio/common/getMetaDetailsHref');
@@ -129,6 +130,7 @@ const MetaItem = React.memo(({ className, type, name, caption, poster, posterSha
                         }
                     </div>
                     {artwork.overlay}
+                    <MalProgressBadge className={classnames(styles['mal-progress-layer'], { [styles['above-progress-bar']]: progress > 0 })} href={href} name={name} poster={artwork.src} />
                     {
                         onPlayClick ?
                             <div title={t('CONTINUE_WATCHING')} className={styles['play-icon-layer']} onClick={playOnClick}>

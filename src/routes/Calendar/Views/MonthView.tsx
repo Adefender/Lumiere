@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import classNames from 'classnames';
 import Icon from '@stremio/stremio-icons/react';
 import { Button } from 'stremio/components';
+import { MalEpisodeBadge } from 'stremio/components/MalProgressBadge';
 import { type Episode, dayKey, episodeLabel, groupByDay } from '../useAllShowsCalendar';
 import STRINGS from '../strings';
 import Poster from './Poster';
@@ -113,7 +114,10 @@ const MonthView = ({ year, month, episodes, onPrevious, onNext, onToday }: Props
                         <Poster className={styles['panel-poster']} src={episode.poster} title={episode.show} source={episode.source.kind} />
                         <div className={styles['panel-info']}>
                             <div className={styles['panel-show']}>{episode.show}</div>
-                            <div className={styles['panel-meta']}>{episodeLabel(episode)}</div>
+                            <div className={styles['panel-episode-row']}>
+                                <div className={styles['panel-meta']}>{episodeLabel(episode)}</div>
+                                <MalEpisodeBadge episode={episode} />
+                            </div>
                             <div className={styles['panel-meta']}>
                                 {`${episode.released.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })} · ${episode.source.label}`}
                             </div>

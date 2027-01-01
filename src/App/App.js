@@ -12,6 +12,7 @@ const { Routes, useGoBack } = require('stremio-router');
 const { Chromecast, ServicesProvider, GamepadProvider } = require('stremio/services');
 const { useSettingsSync } = require('stremio/common/settingsSync');
 const { useFollowedShowsReport } = require('stremio/common/useEpisodeAlerts');
+const { useMalProgressLoader } = require('stremio/common/malProgress');
 const { FullscreenProvider, ToastProvider, TooltipProvider, ShortcutsProvider, DiscordProvider, CONSTANTS, useBinaryState, useProfile, withCoreSuspender, usePlatform } = require('stremio/common');
 const SearchParamsHandler = require('./SearchParamsHandler');
 const DeepLinkHandler = require('./DeepLinkHandler');
@@ -58,6 +59,7 @@ const App = () => {
     const navigate = useNavigate();
     const goBack = useGoBack();
     const locationPath = createPath(location);
+    useMalProgressLoader(profile.addons, locationPath);
     const previousPathRef = React.useRef(locationPath);
     const [gamepadSupportEnabled, setGamepadSupportEnabled] = React.useState(false);
     const services = React.useMemo(() => {

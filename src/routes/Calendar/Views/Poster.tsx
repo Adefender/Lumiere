@@ -9,10 +9,11 @@ type Props = {
     src: string | null,
     title: string,
     source?: 'library' | 'row',
+    children?: React.ReactNode,
 };
 
 // A poster with the show's name as a fallback, outlined by where the show comes from.
-const Poster = ({ className, src, title, source }: Props) => {
+const Poster = ({ className, src, title, source, children }: Props) => {
     const [broken, setBroken] = useState(false);
     return (
         <div className={classNames(className, styles['poster'], source && styles[`source-${source}`])} title={title}>
@@ -22,6 +23,7 @@ const Poster = ({ className, src, title, source }: Props) => {
                     :
                     <div className={styles['poster-fallback']}>{title}</div>
             }
+            {children}
         </div>
     );
 };

@@ -153,6 +153,12 @@
         overflow: hidden;
     }
 
+    .poster-badge {
+        position: absolute;
+        left: 0.5rem;
+        bottom: 0.5rem;
+    }
+
     // The outline sits above the image.
     &.source-library::after, &.source-row::after {
         content: '';
@@ -340,6 +346,13 @@
                 display: flex;
                 flex-direction: column;
                 gap: 0.25rem;
+
+                .panel-episode-row {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 0.25rem 0.5rem;
+                }
 
                 .panel-show {
                     font-size: 0.95rem;

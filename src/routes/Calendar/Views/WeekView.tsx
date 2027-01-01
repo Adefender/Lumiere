@@ -5,6 +5,7 @@ import classNames from 'classnames';
 import Icon from '@stremio/stremio-icons/react';
 import { Button } from 'stremio/components';
 import Logo from 'stremio/components/Logo';
+import { MalEpisodeBadge } from 'stremio/components/MalProgressBadge';
 import { type Episode, dayKey, episodeLabel, groupByDay } from '../useAllShowsCalendar';
 import STRINGS from '../strings';
 import Poster from './Poster';
@@ -104,6 +105,7 @@ const WeekView = ({ episodes }: Props) => {
                             <div className={styles['week-hero-meta']}>
                                 {hero.title && hero.season !== null ? `${episodeLabel(hero)} — ${hero.title}` : episodeLabel(hero)}
                             </div>
+                            <MalEpisodeBadge episode={hero} />
                             <div className={styles['week-hero-actions']}>
                                 {
                                     heroOut ?
@@ -146,7 +148,9 @@ const WeekView = ({ episodes }: Props) => {
                                                     </div>
                                                     {slot.episodes.map((episode) => (
                                                         <Button key={episode.key} className={styles['timeline-episode']} href={episode.streamsHref} title={episode.show}>
-                                                            <Poster className={styles['timeline-poster']} src={episode.poster} title={episode.show} source={episode.source.kind} />
+                                                            <Poster className={styles['timeline-poster']} src={episode.poster} title={episode.show} source={episode.source.kind}>
+                                                                <MalEpisodeBadge className={styles['poster-badge']} episode={episode} />
+                                                            </Poster>
                                                             <div className={styles['timeline-info']}>
                                                                 <div className={styles['timeline-show']}>{episode.show}</div>
                                                                 <div className={styles['timeline-meta']}>{`${episodeLabel(episode)} · ${episode.source.label}`}</div>

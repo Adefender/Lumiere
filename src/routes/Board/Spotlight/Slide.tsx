@@ -6,6 +6,7 @@ import classNames from 'classnames';
 import Icon from '@stremio/stremio-icons/react';
 import Button from 'stremio/components/Button';
 import Logo from 'stremio/components/Logo';
+import MalProgressBadge from 'stremio/components/MalProgressBadge';
 import { Facts } from 'stremio/components/MetaPreview';
 import { Tooltip } from 'stremio/common/Tooltips';
 import getMetaDetailsHref from 'stremio/common/getMetaDetailsHref';
@@ -48,6 +49,7 @@ const Slide = ({ id, item, active, direction }: Props) => {
                         :
                         null
                 }
+                <MalProgressBadge href={detailsHref} name={item.name} poster={item.poster} />
             </Facts>
             {
                 typeof item.description === 'string' && item.description.length > 0 ?

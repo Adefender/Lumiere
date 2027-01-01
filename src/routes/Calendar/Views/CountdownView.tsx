@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import classNames from 'classnames';
 import Icon from '@stremio/stremio-icons/react';
 import { Button } from 'stremio/components';
+import { MalEpisodeBadge } from 'stremio/components/MalProgressBadge';
 import { type Episode, episodeLabel } from '../useAllShowsCalendar';
 import STRINGS from '../strings';
 import Poster from './Poster';
@@ -121,7 +122,9 @@ const CountdownView = ({ episodes }: Props) => {
                             return (
                                 <article key={show.showId} className={styles['countdown-card']}>
                                     <Button className={styles['countdown-poster-link']} href={show.detailsHref} title={show.show}>
-                                        <Poster className={styles['countdown-poster']} src={show.poster} title={show.show} source={show.source.kind} />
+                                        <Poster className={styles['countdown-poster']} src={show.poster} title={show.show} source={show.source.kind}>
+                                            {focus ? <MalEpisodeBadge className={styles['poster-badge']} episode={focus} /> : null}
+                                        </Poster>
                                     </Button>
                                     <div className={styles['countdown-info']}>
                                         <h3 className={styles['countdown-show']}>{show.show}</h3>
